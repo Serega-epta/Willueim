@@ -17,6 +17,10 @@ category = {
 		GLS_infantry_neutral_combat
 		GLS_infantry_positive_combat
 		GLS_infantry_retreat
+		POP_infantry_idle
+		POP_infantry_neutral_combat
+		POP_infantry_positive_combat
+		POP_infantry_retreat
 		AGE_infantry_idle
 		AGE_infantry_neutral_combat
 		AGE_infantry_positive_combat
@@ -2432,6 +2436,65 @@ soundeffect = {
 		sound = ru_Retreat_002
 		sound = ru_Retreat_003
 		sound = ru_Retreat_004
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+#=== BATKO ===#
+
+soundeffect = {
+	name = "POP_infantry_idle"
+	sounds = {
+		sound = POP_Idle_001
+		sound = POP_Idle_002
+		sound = POP_Idle_003
+		sound = POP_Idle_004
+		sound = POP_Idle_005
+		sound = POP_Idle_006
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "POP_infantry_neutral_combat"
+	sounds = {
+		sound = POP_Neutral_001
+		sound = POP_Neutral_002
+		sound = POP_Neutral_003
+		sound = POP_Neutral_004
+		sound = POP_Neutral_005
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "POP_infantry_positive_combat"
+	sounds = {
+		sound = POP_Positive_001
+		sound = POP_Positive_002
+		sound = POP_Positive_003
+		sound = POP_Positive_004
+		sound = POP_Positive_005
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "POP_infantry_retreat"
+	sounds = {
+		sound = POP_Retreat_001
+		sound = POP_Retreat_002
+		sound = POP_Retreat_003
+		sound = POP_Retreat_004
+		sound = POP_Retreat_005
 	}
 	max_audible = 1
 	max_audible_behaviour = fail
