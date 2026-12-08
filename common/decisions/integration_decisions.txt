@@ -39,6 +39,19 @@ integration_category = {
 				type = infantry_odejda
 				amount = -600
 			}
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = open_opposition
+					}
+				}
+				remove_dynamic_modifier = {
+					modifier = open_opposition
+				}
+				add_dynamic_modifier = {
+					modifier = resistance_completely_eradicated
+				}
+			}
 		}
 		remove_effect = {
 			FROM = {
@@ -56,9 +69,6 @@ integration_category = {
 				}
 				has_equipment = {
 					infantry_odejda < 1000
-				}
-				has_equipment = {
-					motorized_equipment < 20
 				}
 				factor = 0
 			}

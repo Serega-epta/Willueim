@@ -46,11 +46,27 @@ ODS_kuban = {
 							country_event = {
 								id = kuban.2
 							}
+							if = {
+								limit = {
+									NOT ={
+										country_exists = KUB
+									}
+								}
+								annex_country = {
+									target = ECD
+									transfer_troops = no
+								}
+							}
 						}
-						KUB = {
-							annex_country = {
-								target = ECD
-								transfer_troops = no
+						if = {
+							limit = {
+								country_exists = KUB
+							}
+							KUB = {
+								annex_country = {
+									target = ECD
+									transfer_troops = no
+								}
 							}
 						}
 					}
@@ -319,12 +335,7 @@ ODS_consciousness = {
 			subtract_from_variable = {
 				var = state_consciousness
 				value = 5
-				tooltip = sub_central_consciousness_5_tt
-			}
-			subtract_from_variable = {
-				var = central_consciousness
-				value = 5
-				tooltip = sub_central_consciousness_5_tt
+				tooltip = add_state_consciousness_5_tt
 			}
 			calc_common_consciousness = yes
 		}

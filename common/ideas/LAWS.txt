@@ -40,6 +40,7 @@ ideas = {
 			modifier = {
 				conscription = 0.2
 				command_power_gain_mult = 0.03
+				industrial_capacity_factory = -0.1
 			}
 			cancel_if_invalid = yes
 			ai_will_do = {
@@ -63,6 +64,13 @@ ideas = {
 			modifier = {
 				conscription = 0.3
 				command_power_gain_mult = -0.02
+				industrial_capacity_factory = -0.2
+				mobilization_speed = -0.3
+				stability_factor = -0.1
+				production_factory_max_efficiency_factor = -0.1
+				production_factory_efficiency_gain_factor = -0.05
+				monthly_population = -0.1
+				surrender_limit = -0.05
 			}
 			cancel_if_invalid = yes
 			ai_will_do = {
@@ -86,7 +94,13 @@ ideas = {
 			modifier = {
 				conscription = 0.4
 				command_power_gain_mult = -0.03
-				industrial_capacity_factory = -0.05
+				industrial_capacity_factory = -0.4
+				mobilization_speed = -0.7
+				stability_factor = -0.3
+				production_factory_max_efficiency_factor = -0.2
+				production_factory_efficiency_gain_factor = -0.1
+				monthly_population = -0.2
+				surrender_limit = -0.15
 			}
 			cancel_if_invalid = yes
 			ai_will_do = {
