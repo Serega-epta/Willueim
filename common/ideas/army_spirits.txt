@@ -47,7 +47,11 @@ ideas = {
 			ledger = army
 			available = { has_military_academy = yes }
 			visible = { 
-				has_government = democratic
+				OR = {
+					has_government = humanists
+					has_government = technocracy
+					has_government = free_people
+				}
 			}
 			modifier = {
 				army_leader_start_level = 2
@@ -56,24 +60,32 @@ ideas = {
 			}
 			ai_will_do = {
 				base = 1
-
 				modifier = {
 					factor = 0
 					NOT = { has_dlc = "No Step Back" }
 				}
-
 				modifier = {
 					factor = 2
-					has_government = democratic
+					has_government = humanists
+				}
+				modifier = {
+					factor = 2
+					has_government = technocracy
+				}
+				modifier = {
+					factor = 2
+					has_government = free_people
 				}
 			}
-
 		}
 		academy_scholarships_spirit = {
 			ledger = army
 			available = { has_military_academy = yes }
 			visible = { 
-				has_government = communism
+				OR = {
+					has_government = conception
+					has_government = statesmen
+				}
 			}
 			modifier = {
 				army_leader_start_level = 1
@@ -83,15 +95,17 @@ ideas = {
 			}
 			ai_will_do = {
 				base = 1
-
 				modifier = {
 					factor = 0
 					NOT = { has_dlc = "No Step Back" }
 				}
-
 				modifier = {
 					factor = 2
-					has_government = communism
+					has_government = conception
+				}
+				modifier = {
+					factor = 2
+					has_government = statesmen
 				}
 			}
 		}
@@ -243,7 +257,13 @@ ideas = {
 
 		relief_of_command_spirit = {
 			ledger = army
-			visible = { has_government = democratic }
+			visible = { 
+				OR = {
+					has_government = humanists
+					has_government = technocracy
+					has_government = free_people
+				}
+			}
 			modifier = {
 				experience_gain_army_factor = 0.25
 				army_advisor_cost_factor = -0.5
@@ -255,17 +275,29 @@ ideas = {
 					factor = 0
 					NOT = { has_dlc = "No Step Back" }
 				}
-
 				modifier = {
 					factor = 2
-					has_government = democratic
+					has_government = humanists
+				}
+				modifier = {
+					factor = 2
+					has_government = technocracy
+				}
+				modifier = {
+					factor = 2
+					has_government = free_people
 				}
 			}
 		}
 
 		ideological_loyalty_spirit = {
 			ledger = army
-			visible = { has_government = communism }
+			visible = {
+				OR = {
+					has_government = conception
+					has_government = statesmen
+				}
+			}
 			modifier = {
 				pocket_penalty = -0.2
 				weekly_manpower = 500
@@ -277,17 +309,20 @@ ideas = {
 					factor = 0
 					NOT = { has_dlc = "No Step Back" }
 				}
-
 				modifier = {
 					factor = 2
-					has_government = communism
+					has_government = conception
+				}
+				modifier = {
+					factor = 2
+					has_government = statesmen
 				}
 			}
 		}
 
 		state_serves_the_military_spirit = {
 			ledger = army
-			visible = { has_government = fascism }
+			visible = { has_government = militarists }
 			modifier = {
 				offensive_war_stability_factor = 0.1
 				mobilization_laws_cost_factor = -0.25
@@ -302,7 +337,7 @@ ideas = {
 
 				modifier = {
 					factor = 2
-					has_government = fascism
+					has_government = militarists
 				}
 			}
 		}
@@ -349,7 +384,6 @@ ideas = {
 				unit_medium_sp_artillery_brigade_design_cost_factor = -1
 				unit_heavy_sp_artillery_brigade_design_cost_factor = -1
 				unit_super_heavy_sp_artillery_brigade_design_cost_factor = -1
-				unit_bicycle_battalion_design_cost_factor = -1
 			}
 			ai_will_do = {
 				base = 1
@@ -402,7 +436,11 @@ ideas = {
 				}
 				modifier = {
 					factor = 4
-					original_tag = GER #Right now this is just better for AI Germany
+					original_tag = GLS
+				}
+				modifier = {
+					factor = 4
+					original_tag = LKV
 				}
 			}
 		}

@@ -1,0 +1,8 @@
+############################
+### 	ARM Triggers 	 ###
+############################
+ARM_defeated_IMP = {
+	895 = { is_owned_by = ARM }
+	NOT = { country_exists = IMP } 
+	country_exists = ARM
+}

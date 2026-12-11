@@ -647,6 +647,69 @@ country_event = {
 		name = ARM_phase_two.21.a
 	}
 }
+country_event = {
+	id = ARM_phase_two.22
+	title = ARM_phase_two.22.t
+	desc = ARM_phase_two.22.d
+	picture = GFX_GLS_event_picture_template
+	fire_only_once = yes
+	hidden = yes
+	trigger = {
+		ARM_defeated_IMP = yes
+	}
+	option = {
+		name = ARM_phase_two.22.a
+		GLS = {
+			country_event = {
+				id = ARM_phase_two.23
+				hours = 1
+			}
+		}
+	}
+}
+#Перевод с ветки Онуфриенко на общую ветку ARM
+country_event = {
+	id = ARM_phase_two.23
+	title = ARM_phase_two.23.t
+	desc = ARM_phase_two.23.d
+	picture = GFX_ARM_event_picture_template
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = ARM_phase_two.23.a
+		hidden_effect = {
+			ARM = {
+				load_focus_tree = ARM_phase_three
+			}
+			876 = {
+				add_core_of = ARM
+			}
+			202 = {
+				add_core_of = ARM
+			}
+			878 = {
+				add_core_of = ARM
+			}
+			879 = {
+				add_core_of = ARM
+			}
+			set_cosmetic_tag = ARM_KGS_cosmetic
+		}
+		add_stability = 0.05
+		set_capital = {
+			state = 202
+			remember_old_capital = no
+		}
+		declare_war_on = {
+			type = annex_everything
+			target = BAG
+		}
+		declare_war_on = {
+			type = annex_everything
+			target = BIH
+		}
+	}
+}
 #Вопрос рациональности или…
 country_event = {
 	id = ARM_phase_three.1
@@ -727,6 +790,21 @@ country_event = {
 		name = ARM_phase_three.6.b
 		hidden_effect = {
 			complete_national_focus = ARM_eliminate_danger
+		}
+	}
+}
+#Новое и необычное, но если глава государства - Онуфриенко
+country_event = {
+	id = ARM_phase_three.12
+	title = ARM_phase_three.12.t
+	desc = ARM_phase_three.12.d
+	picture = GFX_ARM_event_picture_template
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = ARM_phase_three.12.a
+		hidden_effect = {
+			complete_national_focus = ARM_touch_unknown
 		}
 	}
 }

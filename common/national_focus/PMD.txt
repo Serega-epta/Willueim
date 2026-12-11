@@ -180,6 +180,9 @@ focus_tree = {
 		ai_will_do = {
 			factor = 10
 		}
+		available = {
+			num_divisions > 9
+		}
 		completion_reward = {
 			add_political_power = 50
 			add_war_support = 0.1
@@ -190,7 +193,8 @@ focus_tree = {
                 type = annex_everything
             }
 			add_ideas = PMD_Our_last_campaign
-			hidden_effect  = {
+			remove_ideas = PMD_People_without_future
+			hidden_effect = {
 				NMG = {
 					country_event = NMG_phase_one.7
 					#load_focus_tree = NMG_war

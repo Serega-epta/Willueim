@@ -17,10 +17,6 @@ category = {
 		GLS_infantry_neutral_combat
 		GLS_infantry_positive_combat
 		GLS_infantry_retreat
-		POP_infantry_idle
-		POP_infantry_neutral_combat
-		POP_infantry_positive_combat
-		POP_infantry_retreat
 		AGE_infantry_idle
 		AGE_infantry_neutral_combat
 		AGE_infantry_positive_combat
@@ -197,6 +193,10 @@ category = {
 		NMG_infantry_neutral_combat
 		NMG_infantry_positive_combat
 		NMG_infantry_retreat
+		POP_infantry_idle
+		POP_infantry_neutral_combat
+		POP_infantry_positive_combat
+		POP_infantry_retreat
 		Bandits_infantry_idle
 		Bandits_infantry_neutral_combat
 		Bandits_infantry_positive_combat
@@ -2720,6 +2720,16 @@ soundeffect = {
 	volume = 1
 }
 
+soundeffect = {
+	name = "ITA_infantry_retreat"
+	sounds = {
+		sound = ITA_Retreat_001
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
 
 #=== Pautov ===#
 
@@ -3381,6 +3391,31 @@ sound = { name = "GLS_Retreat_002" file = "rus/GLS/GLS_Retreat_002.wav" }
 sound = { name = "GLS_Retreat_003" file = "rus/GLS/GLS_Retreat_003.wav" }
 sound = { name = "GLS_Retreat_004" file = "rus/GLS/GLS_Retreat_004.wav" }
 sound = { name = "GLS_Retreat_005" file = "rus/GLS/GLS_Retreat_005.wav" }
+
+sound = { name = "POP_Idle_001" file = "rus/POP/POP_Idle_001.wav" }
+sound = { name = "POP_Idle_002" file = "rus/POP/POP_Idle_002.wav" }
+sound = { name = "POP_Idle_003" file = "rus/POP/POP_Idle_003.wav" }
+sound = { name = "POP_Idle_004" file = "rus/POP/POP_Idle_004.wav" }
+sound = { name = "POP_Idle_005" file = "rus/POP/POP_Idle_005.wav" }
+sound = { name = "POP_Idle_006" file = "rus/POP/POP_Idle_006.wav" }
+
+sound = { name = "POP_Neutral_001" file = "rus/POP/POP_Neutral_001.wav" }
+sound = { name = "POP_Neutral_002" file = "rus/POP/POP_Neutral_002.wav" }
+sound = { name = "POP_Neutral_003" file = "rus/POP/POP_Neutral_003.wav" }
+sound = { name = "POP_Neutral_004" file = "rus/POP/POP_Neutral_004.wav" }
+sound = { name = "POP_Neutral_005" file = "rus/POP/POP_Neutral_005.wav" }
+
+sound = { name = "POP_Positive_001" file = "rus/POP/POP_Positive_001.wav" }
+sound = { name = "POP_Positive_002" file = "rus/POP/POP_Positive_002.wav" }
+sound = { name = "POP_Positive_003" file = "rus/POP/POP_Positive_003.wav" }
+sound = { name = "POP_Positive_004" file = "rus/POP/POP_Positive_004.wav" }
+sound = { name = "POP_Positive_005" file = "rus/POP/POP_Positive_005.wav" }
+
+sound = { name = "POP_Retreat_001" file = "rus/POP/POP_Retreat_001.wav" }
+sound = { name = "POP_Retreat_002" file = "rus/POP/POP_Retreat_002.wav" }
+sound = { name = "POP_Retreat_003" file = "rus/POP/POP_Retreat_003.wav" }
+sound = { name = "POP_Retreat_004" file = "rus/POP/POP_Retreat_004.wav" }
+sound = { name = "POP_Retreat_005" file = "rus/POP/POP_Retreat_005.wav" }
 
 
 sound = {
