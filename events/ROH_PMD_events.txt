@@ -220,6 +220,10 @@ country_event = {
 				ruling_party = sacraments
 				elections_allowed = no
 			}
+			add_popularity = {
+				ideology = sacraments
+				popularity = 1
+			}
 			load_focus_tree = anarchy_focus_tree
 			set_cosmetic_tag = PMD_anarchy
 			add_ideas = BLT_lost_world
@@ -237,6 +241,46 @@ country_event = {
 			}
 			delete_unit = {}
 			NMG = { country_event = NMG_phase_one.8 }
+			if = {
+				limit = {
+					NMG = {
+						has_country_leader = {
+							character = NMG_Anarchy_Leader
+							ruling_only = yes
+						}
+					}
+				}
+				913 = {
+					add_core_of = SWE
+					remove_core_of = NMG
+				}
+				894 = {
+					add_core_of = SWE
+					remove_core_of = NMG
+				}
+				666 = {
+					add_core_of = SWE
+					remove_core_of = NMG
+				}
+				144 = {
+					add_core_of = SWE
+					remove_core_of = NMG
+				}
+				1008 = {
+					add_core_of = SWE
+					remove_core_of = NMG
+				}
+				SWE = {
+					every_subject_country = {
+						NMG = {
+							annex_country = {
+								target = NMG
+								transfer_troops = no
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }
