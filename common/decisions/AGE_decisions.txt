@@ -1035,6 +1035,7 @@ AGE_red_forest = {
 				if = {
 					limit = {
 						is_core_of = HAR
+						country_exists = HAR
 					}
 					transfer_state_to = HAR
 				}
@@ -1119,6 +1120,7 @@ AGE_red_forest = {
 			IF = {
 				limit = {
 					has_country_flag = slavicization_flag
+					country_exists = HAR
 				}
 				906 = {
 					transfer_state_to = HAR
@@ -1135,6 +1137,18 @@ AGE_red_forest = {
 			else_if = {
 				limit = {
 					has_country_flag = reconciliation_flag
+				}
+				906 = {
+					transfer_state_to = AGE
+					add_core_of = AGE
+					remove_core_of = TIP
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = {
+						country_exists = HAR
+					}
 				}
 				906 = {
 					transfer_state_to = AGE

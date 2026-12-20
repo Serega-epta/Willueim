@@ -292,6 +292,116 @@ on_actions = {
 					}
 				}
 			}
+			#LPC vs (AGE + HAR + BLZ + CHU): LPC defeat
+			else_if = {
+				limit = {
+					ROOT = {
+						tag = LPC
+					}
+					FROM = {
+						OR = {
+							tag = AGE
+							tag = HAR
+							tag = BLZ
+							tag = CHU
+						}
+					}
+				}
+				AGE = {
+					annex_country = {
+						target = LPC
+						transfer_troops = no
+					}
+				}
+				918 = {
+					if = {
+						limit = {
+							is_controlled_by = AGE
+						}
+						transfer_state_to = MAP
+						add_core_of = MAP
+					}
+				}
+				92 = {
+					if = {
+						limit = {
+							is_controlled_by = AGE
+						}
+						transfer_state_to = MAP
+						add_core_of = MAP
+					}
+				}
+				915 = {
+					if = {
+						limit = {
+							is_controlled_by = AGE
+						}
+						transfer_state_to = MAP
+						add_core_of = MAP
+					}
+				}
+				5 = {
+					if = {
+						limit = {
+							is_controlled_by = AGE
+						}
+						transfer_state_to = MAP
+						add_core_of = MAP
+					}
+				}
+				97 = {
+					if = {
+						limit = {
+							is_controlled_by = AGE
+						}
+						transfer_state_to = MAP
+						add_core_of = MAP
+					}
+				}
+				AGE = {
+					puppet = MAP
+				}
+				MAP = {
+					set_cosmetic_tag = MAP_under_Lazarevich
+				}
+			}
+			#LPC vs (AGE + HAR + BLZ + CHU): AGE defeat
+			else_if = {
+				limit = {
+					ROOT = {
+						OR = {
+							tag = AGE
+							tag = HAR
+							tag = BLZ
+							tag = CHU
+						}
+					}
+					FROM = {
+						tag = LPC
+					}
+				}
+				BTC = {
+					annex_country = {
+						target = AGE
+						transfer_troops = no
+					}
+					annex_country = {
+						target = HAR
+						transfer_troops = no
+					}
+					annex_country = {
+						target = CHU
+						transfer_troops = no
+					}
+					annex_country = {
+						target = BLZ
+						transfer_troops = no
+					}
+				}
+				LPC = {
+					puppet = BTC
+				}
+			}
 			#MAD vs (IMP + NOR + PLR + COR + BSO): MAD defeat
 			else_if = {
 				limit = {

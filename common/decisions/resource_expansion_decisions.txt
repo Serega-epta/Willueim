@@ -49,10 +49,10 @@ resource_expansion_category = {
 			}
 		}
 		ai_will_do = {
-			base = 0
+			base = -10
 			modifier = {
 				add = 100
-				steel < 1
+				resource@steel < 0
 			}
 		}
 	}
@@ -106,10 +106,10 @@ resource_expansion_category = {
 			}
 		}
 		ai_will_do = {
-			base = 0
+			base = -10
 			modifier = {
 				add = 100
-				coal < 1
+				resource@coal < 0
 			}
 		}
 	}
@@ -199,18 +199,18 @@ resource_expansion_category = {
 			}
 		}
 		ai_will_do = {
-			base = 0
+			base = -10
 			modifier = {
 				add = 35
-				aluminium < 1
+				resource@aluminium < 0
 			}
 			modifier = {
 				add = 35
-				tungsten < 1
+				resource@tungsten < 0
 			}
 			modifier = {
 				add = 30
-				chromium < 1
+				resource@chromium < 0
 			}
 		}
 	}
@@ -234,10 +234,10 @@ resource_expansion_category = {
 			set_country_flag = oil_experiments
 		}
 		ai_will_do = {
-			factor = 10
+			factor = -10
 			modifier = {
 				add = 30
-				oil < 1
+				resource@oil < 0
 			}
 		}
 		fire_only_once = yes
@@ -269,14 +269,14 @@ resource_expansion_category = {
 			}
 		}
 		ai_will_do = {
-			base = 0
+			base = -10
 			modifier = {
 				add = 50
-				rubber < 1
+				resource@rubber < 10
 			}
 			modifier = {
 				add = 50
-				oil < 1
+				resource@oil < 0
 			}
 		}
 		fire_only_once = no
