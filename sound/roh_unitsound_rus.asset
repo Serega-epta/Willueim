@@ -21,6 +21,10 @@ category = {
 		AGE_infantry_neutral_combat
 		AGE_infantry_positive_combat
 		AGE_infantry_retreat
+		BTC_infantry_idle
+		BTC_infantry_neutral_combat
+		BTC_infantry_positive_combat
+		BTC_infantry_retreat
 		SDC_infantry_idle
 		SDC_infantry_neutral_combat
 		SDC_infantry_positive_combat
@@ -57,6 +61,10 @@ category = {
 		GER_infantry_neutral_combat
 		GER_infantry_positive_combat
 		GER_infantry_retreat
+		UKR_infantry_idle
+		UKR_infantry_neutral_combat
+		UKR_infantry_positive_combat
+		UKR_infantry_retreat
 		LKV_infantry_idle
 		LKV_infantry_neutral_combat
 		LKV_infantry_positive_combat
@@ -2618,6 +2626,70 @@ soundeffect = {
 	volume = 1
 }
 
+#=== BALTISKIE HUESOSI ===#
+
+soundeffect = {
+	name = "BTC_infantry_idle"
+	sounds = {
+		sound = BTC_Idle_001
+		sound = BTC_Idle_002
+		sound = BTC_Idle_003
+		sound = BTC_Idle_004
+		sound = BTC_Idle_005
+		sound = BTC_Idle_006
+		sound = BTC_Idle_007
+		sound = BTC_Idle_008
+		sound = BTC_Idle_009
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "BTC_infantry_neutral_combat"
+	sounds = {
+		sound = BTC_Neutral_001
+		sound = BTC_Neutral_002
+		sound = BTC_Neutral_003
+		sound = BTC_Neutral_004
+		sound = BTC_Neutral_005
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "BTC_infantry_positive_combat"
+	sounds = {
+		sound = BTC_Positive_001
+		sound = BTC_Positive_002
+		sound = BTC_Positive_003
+		sound = BTC_Positive_004
+		sound = BTC_Positive_005
+		sound = BTC_Positive_006
+		sound = BTC_Positive_007
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "BTC_infantry_retreat"
+	sounds = {
+		sound = BTC_Retreat_001
+		sound = BTC_Retreat_002
+		sound = BTC_Retreat_003
+		sound = BTC_Retreat_004
+		sound = BTC_Retreat_005
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
 #=== NORVEGIA ===#
 
 soundeffect = {
@@ -2896,7 +2968,7 @@ soundeffect = {
 }
 
 
-#=== IMP + NOR + COR + PLR + BSO ===#
+#=== IMP + NOR + COR + PLR + BSO + UKR ===#
 
 soundeffect = {
 	name = "NOR_infantry_idle"
@@ -3157,6 +3229,84 @@ soundeffect = {
 		sound = ru_Retreat_002
 		sound = ru_Retreat_003
 		sound = ru_Retreat_004
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "UKR_infantry_idle"
+	sounds = {
+		sound = UKR_Idle_001
+		sound = UKR_Idle_002
+		sound = UKR_Idle_003
+		sound = UKR_Idle_004
+		sound = UKR_Idle_005
+		sound = UKR_Idle_006
+		sound = UKR_Idle_007
+		sound = UKR_Idle_008
+		sound = UKR_Idle_009
+		sound = UKR_Idle_010
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "UKR_infantry_neutral_combat"
+	sounds = {
+		sound = UKR_Neutral_001
+		sound = UKR_Neutral_002
+		sound = UKR_Neutral_003
+		sound = UKR_Neutral_004
+		sound = UKR_Neutral_005
+		sound = UKR_Neutral_006
+		sound = UKR_Neutral_007
+		sound = UKR_Neutral_008
+		sound = UKR_Neutral_009
+		sound = UKR_Neutral_010
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "UKR_infantry_positive_combat"
+	sounds = {
+		sound = UKR_Positive_001
+		sound = UKR_Positive_002
+		sound = UKR_Positive_003
+		sound = UKR_Positive_004
+		sound = UKR_Positive_005
+		sound = UKR_Positive_006
+		sound = UKR_Positive_007
+		sound = UKR_Positive_008
+		sound = UKR_Positive_009
+		sound = UKR_Positive_010
+		sound = UKR_Positive_011
+		sound = UKR_Positive_012
+		sound = UKR_Positive_013
+		sound = UKR_Positive_014
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 1
+}
+
+soundeffect = {
+	name = "UKR_infantry_retreat"
+	sounds = {
+		sound = UKR_Retreat_001
+		sound = UKR_Retreat_002
+		sound = UKR_Retreat_003
+		sound = UKR_Retreat_004
+		sound = UKR_Retreat_005
+		sound = UKR_Retreat_006
+		sound = UKR_Retreat_007
+		sound = UKR_Retreat_008
 	}
 	max_audible = 1
 	max_audible_behaviour = fail
@@ -3648,6 +3798,36 @@ sound = { name = "BGD_Retreat_004" file = "rus/BGD/BGD_Retreat_004.wav" }
 sound = { name = "BGD_Retreat_005" file = "rus/BGD/BGD_Retreat_005.wav" }
 sound = { name = "BGD_Retreat_006" file = "rus/BGD/BGD_Retreat_006.wav" }
 
+sound = { name = "BTC_Idle_001" file = "rus/BTC/BTC_Idle_001.wav" }
+sound = { name = "BTC_Idle_002" file = "rus/BTC/BTC_Idle_002.wav" }
+sound = { name = "BTC_Idle_003" file = "rus/BTC/BTC_Idle_003.wav" }
+sound = { name = "BTC_Idle_004" file = "rus/BTC/BTC_Idle_004.wav" }
+sound = { name = "BTC_Idle_005" file = "rus/BTC/BTC_Idle_005.wav" }
+sound = { name = "BTC_Idle_006" file = "rus/BTC/BTC_Idle_006.wav" }
+sound = { name = "BTC_Idle_007" file = "rus/BTC/BTC_Idle_007.wav" }
+sound = { name = "BTC_Idle_008" file = "rus/BTC/BTC_Idle_008.wav" }
+sound = { name = "BTC_Idle_009" file = "rus/BTC/BTC_Idle_009.wav" }
+
+sound = { name = "BTC_Neutral_001" file = "rus/BTC/BTC_Neutral_001.wav" }
+sound = { name = "BTC_Neutral_002" file = "rus/BTC/BTC_Neutral_002.wav" }
+sound = { name = "BTC_Neutral_003" file = "rus/BTC/BTC_Neutral_003.wav" }
+sound = { name = "BTC_Neutral_004" file = "rus/BTC/BTC_Neutral_004.wav" }
+sound = { name = "BTC_Neutral_005" file = "rus/BTC/BTC_Neutral_005.wav" }
+
+sound = { name = "BTC_Positive_001" file = "rus/BTC/BTC_Positive_001.wav" }
+sound = { name = "BTC_Positive_002" file = "rus/BTC/BTC_Positive_002.wav" }
+sound = { name = "BTC_Positive_003" file = "rus/BTC/BTC_Positive_003.wav" }
+sound = { name = "BTC_Positive_004" file = "rus/BTC/BTC_Positive_004.wav" }
+sound = { name = "BTC_Positive_005" file = "rus/BTC/BTC_Positive_005.wav" }
+sound = { name = "BTC_Positive_006" file = "rus/BTC/BTC_Positive_006.wav" }
+sound = { name = "BTC_Positive_007" file = "rus/BTC/BTC_Positive_007.wav" }
+
+sound = { name = "BTC_Retreat_001" file = "rus/BTC/BTC_Retreat_001.wav" }
+sound = { name = "BTC_Retreat_002" file = "rus/BTC/BTC_Retreat_002.wav" }
+sound = { name = "BTC_Retreat_003" file = "rus/BTC/BTC_Retreat_003.wav" }
+sound = { name = "BTC_Retreat_004" file = "rus/BTC/BTC_Retreat_004.wav" }
+sound = { name = "BTC_Retreat_005" file = "rus/BTC/BTC_Retreat_005.wav" }
+
 
 sound = { name = "WAC_Idle_001" file = "rus/WAC/WAC_Idle_001.wav" }
 sound = { name = "WAC_Idle_002" file = "rus/WAC/WAC_Idle_002.wav" }
@@ -3982,6 +4162,53 @@ sound = { name = "IBR_Retreat_003" file = "rus/IBR/IBR_Retreat_003.wav" }
 sound = { name = "IBR_Retreat_004" file = "rus/IBR/IBR_Retreat_004.wav" }
 sound = { name = "IBR_Retreat_005" file = "rus/IBR/IBR_Retreat_005.wav" }
 sound = { name = "IBR_Retreat_006" file = "rus/IBR/IBR_Retreat_006.wav" }
+
+
+sound = { name = "UKR_Idle_001" file = "rus/UKR/UKR_Idle_001.wav" }
+sound = { name = "UKR_Idle_002" file = "rus/UKR/UKR_Idle_002.wav" }
+sound = { name = "UKR_Idle_003" file = "rus/UKR/UKR_Idle_003.wav" }
+sound = { name = "UKR_Idle_004" file = "rus/UKR/UKR_Idle_004.wav" }
+sound = { name = "UKR_Idle_005" file = "rus/UKR/UKR_Idle_005.wav" }
+sound = { name = "UKR_Idle_006" file = "rus/UKR/UKR_Idle_006.wav" }
+sound = { name = "UKR_Idle_007" file = "rus/UKR/UKR_Idle_007.wav" }
+sound = { name = "UKR_Idle_008" file = "rus/UKR/UKR_Idle_008.wav" }
+sound = { name = "UKR_Idle_009" file = "rus/UKR/UKR_Idle_009.wav" }
+sound = { name = "UKR_Idle_010" file = "rus/UKR/UKR_Idle_010.wav" }
+
+sound = { name = "UKR_Neutral_001" file = "rus/UKR/UKR_Neutral_001.wav" }
+sound = { name = "UKR_Neutral_002" file = "rus/UKR/UKR_Neutral_002.wav" }
+sound = { name = "UKR_Neutral_003" file = "rus/UKR/UKR_Neutral_003.wav" }
+sound = { name = "UKR_Neutral_004" file = "rus/UKR/UKR_Neutral_004.wav" }
+sound = { name = "UKR_Neutral_005" file = "rus/UKR/UKR_Neutral_005.wav" }
+sound = { name = "UKR_Neutral_006" file = "rus/UKR/UKR_Neutral_006.wav" }
+sound = { name = "UKR_Neutral_007" file = "rus/UKR/UKR_Neutral_007.wav" }
+sound = { name = "UKR_Neutral_008" file = "rus/UKR/UKR_Neutral_008.wav" }
+sound = { name = "UKR_Neutral_009" file = "rus/UKR/UKR_Neutral_009.wav" }
+sound = { name = "UKR_Neutral_010" file = "rus/UKR/UKR_Neutral_010.wav" }
+
+sound = { name = "UKR_Positive_001" file = "rus/UKR/UKR_Positive_001.wav" }
+sound = { name = "UKR_Positive_002" file = "rus/UKR/UKR_Positive_002.wav" }
+sound = { name = "UKR_Positive_003" file = "rus/UKR/UKR_Positive_003.wav" }
+sound = { name = "UKR_Positive_004" file = "rus/UKR/UKR_Positive_004.wav" }
+sound = { name = "UKR_Positive_005" file = "rus/UKR/UKR_Positive_005.wav" }
+sound = { name = "UKR_Positive_006" file = "rus/UKR/UKR_Positive_006.wav" }
+sound = { name = "UKR_Positive_007" file = "rus/UKR/UKR_Positive_007.wav" }
+sound = { name = "UKR_Positive_008" file = "rus/UKR/UKR_Positive_008.wav" }
+sound = { name = "UKR_Positive_009" file = "rus/UKR/UKR_Positive_009.wav" }
+sound = { name = "UKR_Positive_010" file = "rus/UKR/UKR_Positive_010.wav" }
+sound = { name = "UKR_Positive_011" file = "rus/UKR/UKR_Positive_011.wav" }
+sound = { name = "UKR_Positive_012" file = "rus/UKR/UKR_Positive_012.wav" }
+sound = { name = "UKR_Positive_013" file = "rus/UKR/UKR_Positive_013.wav" }
+sound = { name = "UKR_Positive_014" file = "rus/UKR/UKR_Positive_014.wav" }
+
+sound = { name = "UKR_Retreat_001" file = "rus/UKR/UKR_Retreat_001.wav" }
+sound = { name = "UKR_Retreat_002" file = "rus/UKR/UKR_Retreat_002.wav" }
+sound = { name = "UKR_Retreat_003" file = "rus/UKR/UKR_Retreat_003.wav" }
+sound = { name = "UKR_Retreat_004" file = "rus/UKR/UKR_Retreat_004.wav" }
+sound = { name = "UKR_Retreat_005" file = "rus/UKR/UKR_Retreat_005.wav" }
+sound = { name = "UKR_Retreat_006" file = "rus/UKR/UKR_Retreat_006.wav" }
+sound = { name = "UKR_Retreat_007" file = "rus/UKR/UKR_Retreat_007.wav" }
+sound = { name = "UKR_Retreat_008" file = "rus/UKR/UKR_Retreat_008.wav" }
 
 
 sound = { name = "POL_Idle_001" file = "rus/POL/POL_Idle_001.wav" }
