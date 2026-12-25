@@ -5,11 +5,11 @@ accurate_frontline = {
 	enable = {
 		always = yes
 	}
-	reversed = yes
+	abort_when_not_enabled = yes
+	target_array = global.countries
 	#common market access
 	ai_strategy = {
 		type = equipment_market_trade_desire
-		id = ROOT
 		value = -1000
 	}
 }

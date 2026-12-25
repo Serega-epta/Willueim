@@ -16,8 +16,6 @@ script_enum_advisor_slot_type = {
 }
 
 script_enum_equipment_stat = {	
-								#Viktors note for modders and future CDs: If you want to use a stat in the MIOs it has to be in the equipment category itself, not on the battalion level. So stuff like defense works because its contained within the equipment, but stuff like recon will not work because its owned by the battalion. Adding stuff like recon will not throw an error, but it will _not_ work. Moving stats to the equipment level from the bat-level might fix this if you are brave enough, but it is very risk and might break other stuff. Ive commented what is currently on the battalion level below and should not be used with MIOs.
-
 	default_morale 					#Cannot be used with MIOS
 	defense
 	breakthrough
@@ -70,7 +68,6 @@ script_enum_equipment_stat = {
 	air_ground_attack
 	air_visibility_factor
 	railway_gun_attack 			#Cannot be used with MIOS
-	railway_gun_attack_range 	#I think this needs to be changed in a define, not here since its cached at start
 	max_organisation			#Cannot be used with MIOS
 	max_strength				##Cannot be used with MIOS
 	maximum_speed	
@@ -89,6 +86,15 @@ script_enum_equipment_stat = {
 	night_penalty				#Cannot be used with MIOS
 	build_cost_ic
 	naval_weather_penalty_factor
+	recovery
+	additional_collateral_damage
+	carrier_sub_detection
+	carrier_surface_detection
+	max_strength_factor
+	railway_gun_annex_ratio
+	railway_gun_hours_between_redistribution
+	submarine_carrier_size
+	railway_gun_attack_range_index_in_define
 }
 
 script_enum_production_stat = {
@@ -133,18 +139,16 @@ script_enum_equipment_category = {
 	anti_tank
 	rocket
 	flame
+	land_cruiser
+	emplacement_gun_ammo
+	ballistic_missile
+	nuclear_missile
+	sam_missile
+	support_ship
+	missile_launcher
 }
 
 script_enum_equipment_bonus_type = {
-	## This script enum contains all equipment types that can be used in equipment_bonus
-	## or in game/common/military_industrial_organization scripts.
-
-	## This list contains either equipment category (see script_enum_equipment_category above)
-	## or equipment archetypes & types defined in game/common/units/equipments
-
-	## This enum should be updated every time either of those is updated
-	## (there will be a log error at startup as a reminder)
-
 	#infantry related equipment
 	infantry_odejda
 	infantry_odejda_0
@@ -165,9 +169,6 @@ script_enum_equipment_bonus_type = {
 	infantry_equipment_5
 	infantry_equipment_6
 	infantry_equipment_7
-
-
-	#below is unsorted!!!
 
 	# Equipment categories
 	convoy
@@ -201,8 +202,171 @@ script_enum_equipment_bonus_type = {
 	anti_tank
 	rocket
 	flame
+	land_cruiser
+	emplacement_gun_ammo
+	ballistic_missile
+	nuclear_missile
+	sam_missile
+	mega_carrier
+	support_ship
+	missile_launcher
 
-	# Equipment archetypes & types
+	# RoH Custom Equipment archetypes & types
+	APC_60
+	T_62
+	basic_air_defense_equipment
+	advanced_air_defense_equipment
+	air_defense_of_the_future_equipment
+	basic_MLRS_equipment
+	advanced_MLRS_equipment
+	MLRS_of_the_future_equipment
+	pre_war_artillery_equipment
+	basic_towed_artillery_equipment
+	advanced_towed_artillery_equipment
+	towed_artillery_of_the_future_equipment
+	ballistic_missile_equipment
+	ballistic_missile_equipment_1
+	ballistic_missile_equipment_2
+	ballistic_missile_equipment_3
+	pre_war_attack_drone_equipment
+	pre_war_kamikaze_drone_equipment
+	prewar_drone_equipment
+	basic_attack_drone_equipment
+	improved_attack_drone_equipment
+	advanced_attack_drone_equipment
+	attack_drone_of_the_future_equipment
+	basic_kamikaze_drone_equipment
+	improved_kamikaze_drone_equipment
+	advanced_kamikaze_drone_equipment
+	kamikaze_drone_of_the_future_equipment
+	explosive_ammo_equipment
+	explosive_ammo_equipment_1
+	helicopter_equipment
+	helicopter_equipment_1
+	infantry_fighting_vehicle_equipment
+	infantry_fighting_vehicle_1_equipment
+	infantry_fighting_vehicle_2_equipment
+	infantry_fighting_vehicle_3_equipment
+	infantry_fighting_vehicle_4_equipment
+	strat_bomber_intercontinental_equipment
+	strat_bomber_intercontinental_equipment_1
+	mass_fighter_airframe
+	mass_bomber_airframe
+	mass_heli_airframe
+	pre_war_fighter_equipment
+	basic_mass_airplane_equipment
+	basic_mass_bomber_equipment
+	improved_mass_bomber_equipment
+	advanced_mass_bomber_equipment
+	mass_bomber_of_the_future_equipment
+	basic_mass_fighter_equipment
+	improved_mass_fighter_equipment
+	advanced_mass_fighter_equipment
+	mass_fighter_of_the_future_equipment
+	basic_mass_helicopter_equipment
+	improved_mass_helicopter_equipment
+	mass_helicopter_of_the_future_equipment
+	spec_fighter_airframe
+	spec_bomber_airframe
+	spec_heli_airframe
+	basic_specialized_airplane_equipment
+	basic_specialized_bomber_equipment
+	improved_specialized_bomber_equipment
+	advanced_specialized_bomber_equipment
+	specialized_bomber_of_the_future_equipment
+	basic_specialized_fighter_equipment
+	improved_specialized_fighter_equipment
+	advanced_specialized_fighter_equipment
+	specialized_fighter_of_the_future_equipment
+	basic_specialized_helicopter_equipment
+	improved_specialized_helicopter_equipment
+	specialized_helicopter_of_the_future_equipment
+	mothership_equipment
+	mothership_equipment_0
+	motorized_equipment_2
+	motorized_equipment_3
+	motorized_equipment_4
+	motorized_equipment_5
+	nuclear_missile_equipment
+	nuclear_missile_equipment_1
+	nuclear_missile_equipment_2
+	small_plane_airframe_5
+	transport_plane_equipment_2
+	transport_plane_equipment_3
+	repair_ship_hull
+	repair_ship_1
+	repair_ship_2
+	sam_missile_equipment
+	sam_missile_equipment_1
+	ship_hull_carrier_modern
+	ship_hull_mega_carrier
+	ship_hull_escort_carrier
+	modern_carrier
+	escort_carrier
+	ship_hull_cruiser_modern_aa
+	ship_hull_heavy_modern
+	modern_battleship
+	ship_hull_fleet_submarine
+	ship_hull_nuclear_submarine
+	ship_hull_carrier_submarine
+	cruiser_submarine
+	fleet_submarine
+	midget_submarine
+	nuclear_submarine
+	rocket_submarine
+	nuclear_missile_submarine
+	flame_tanks
+	armored_support_vehicle
+	armored_support_vehicle_1
+	super_heavy_railway_gun_equipment
+	super_heavy_railway_gun_equipment_1
+	gardener_equipment
+	gardener_equipment_1
+	suit_equipment
+	suit_equipment_1
+	support_ship_hull
+	support_ship_1
+	support_ship_2
+	land_cruiser_chassis
+	land_cruiser_chassis_1
+	pre_war_mass_tank_chassis
+	pre_war_spec_tank_chassis
+	pre_war_ai_tank_chassis
+	pre_war_early_tank_chassis
+	early_mbt_equipment
+	mass_tank_chassis_0
+	mass_tank_chassis_1
+	mass_tank_chassis_2
+	mass_tank_chassis_3
+	specialized_tank_chassis_0
+	specialized_tank_chassis_1
+	specialized_tank_chassis_2
+	specialized_tank_chassis_3
+	ai_tank_chassis_0
+	ai_tank_chassis_1
+	ai_tank_chassis_2
+	ai_tank_chassis_3
+	pre_war_OPV_equipment_archetype
+	pre_war_OPV_equipment
+	basic_mass_OPF_equipment
+	improved_mass_OPF_equipment
+	advanced_mass_OPF_equipment
+	mass_OPF_of_the_future_equipment
+	basic_specialized_OPF_equipment
+	improved_specialized_OPF_equipment
+	advanced_specialized_OPF_equipment
+	specialized_OPF_of_the_future_equipment
+	basic_ai_OPF_equipment
+	improved_ai_OPF_equipment
+	advanced_ai_OPF_equipment
+	ai_OPF_of_the_future_equipment
+	small_plane_cas_airframe_5
+	small_plane_naval_bomber_airframe_5
+	small_plane_suicide_airframe_5
+	supersonic_fighter_equipment_1
+	land_cruiser_equipment_1
+
+	# Vanilla Equipment archetypes & types
 	destroyer
 	artillery_equipment
 	anti_tank_equipment
@@ -210,25 +374,11 @@ script_enum_equipment_bonus_type = {
 	amphibious_mechanized_equipment_1
 	amphibious_mechanized_equipment_2
 	anti_air_equipment
-	anti_air_equipment_1
-	anti_air_equipment_2
-	anti_air_equipment_3
-	anti_tank_equipment_1
-	anti_tank_equipment_2
-	anti_tank_equipment_3
 	armored_car_equipment
 	gw_armored_car_equipment
 	armored_car_equipment_1
 	armored_car_equipment_2
 	armored_car_at_equipment
-	artillery_equipment_1
-	artillery_equipment_2
-	artillery_equipment_3
-	rocket_artillery_equipment
-	rocket_artillery_equipment_1
-	rocket_artillery_equipment_2
-	motorized_rocket_equipment
-	motorized_rocket_equipment_1
 	convoy_1
 	floating_harbor_equipment
 	floating_harbor_equipment_1
@@ -241,7 +391,6 @@ script_enum_equipment_bonus_type = {
 	mechanized_equipment_2
 	mechanized_equipment_3
 	motorized_equipment
-	motorized_equipment_0
 	motorized_equipment_1
 	small_plane_airframe
 	cv_small_plane_airframe
