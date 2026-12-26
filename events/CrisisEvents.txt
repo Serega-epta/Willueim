@@ -38,6 +38,14 @@ country_event = {
 				transfer_state_to = ELI 
 				add_core_of = ELI 
 			}
+			1021 = {
+				transfer_state_to = ELI 
+				add_core_of = ELI 
+			}
+			1022 = {
+				transfer_state_to = ELI 
+				add_core_of = ELI 
+			}
 			ELI = {
 				load_oob = ELI 
 
@@ -455,6 +463,228 @@ country_event = {
 					}
 				}
 			}
+			# НАШ ОТВЕТ ЕБАНОМУ ИОПК!
+			if = {
+				limit = {
+					GLS = {
+						exists = yes
+						has_country_leader = {
+							character = GLS_Iron_Dimon
+							ruling_only = yes
+						}
+					}
+				}
+				GLS = {
+					set_major = yes
+					create_faction = USSR
+					country_event = {
+						id = roh_crisis_info.21
+					}
+					if = {
+						limit = {
+							SDC = {
+								exists = yes
+								NOT = {
+									has_country_flag = SDC_willuem
+								}
+							}
+						}
+						SDC = {
+							set_major = yes
+						}
+						add_to_faction = SDC
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							PMD = {
+								exists = yes
+								has_country_leader = {
+									character = PMD_danila_popadeikin
+									ruling_only = yes
+								}
+							}
+						}
+						add_to_faction = PMD
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							AGE = {
+								exists = yes
+								has_country_leader = {
+									character = AGE_aleksandr_lazarevich
+									ruling_only = yes
+								}
+							}
+						}
+						AGE = {
+							set_major = yes
+						}
+						add_to_faction = AGE
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = BGD
+						}
+						add_to_faction = BGD
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = LKV
+						}
+						add_to_faction = LKV
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = ELI
+						}
+						add_to_faction = ELI
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = ARM
+						}
+						add_to_faction = ARM
+						ARM = {
+							set_major = yes
+						}
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = POP
+						}
+						add_to_faction = POP
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+				}
+			}
+			else if = {
+				limit = {
+					ARM = {
+						exist = yes
+					}
+				}
+				ARM = {
+					set_major = yes
+					create_faction = USSR
+					country_event = {
+						id = roh_crisis_info.21
+					}
+					if = {
+						limit = {
+							SDC = {
+								exists = yes
+								NOT = {
+									has_country_flag = SDC_willuem
+								}
+							}
+						}
+						SDC = {
+							set_major = yes
+						}
+						add_to_faction = SDC
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							PMD = {
+								exists = yes
+								has_country_leader = {
+									character = PMD_danila_popadeikin
+									ruling_only = yes
+								}
+							}
+						}
+						add_to_faction = PMD
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							AGE = {
+								exists = yes
+								has_country_leader = {
+									character = AGE_aleksandr_lazarevich
+									ruling_only = yes
+								}
+							}
+						}
+						AGE = {
+							set_major = yes
+						}
+						add_to_faction = AGE
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = LKV
+						}
+						add_to_faction = LKV
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = ELI
+						}
+						add_to_faction = ELI
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = BGD
+						}
+						add_to_faction = BGD
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+					if = {
+						limit = {
+							country_exists = POP
+						}
+						add_to_faction = POP
+						country_event = {
+							id = roh_crisis_info.21
+						}
+					}
+				}
+			}
+			#Ебаное ИОПК ниже
+			every_collection_element = {
+				input = collection:mother_russia
+				add_claim_by = IMP
+			}
 			GER = {
 				set_major = yes
 				set_cosmetic_tag = GER_crisis
@@ -473,9 +703,24 @@ country_event = {
 				add_to_faction = NMG
 				add_to_faction = LPC
 				add_to_faction = IMP
-				add_to_faction = NMG
 				puppet = IMP
-				puppet = NMG
+				
+				if = {
+					limit = {
+						NMG = {
+							exists = yes
+							NOT = {
+								has_country_flag = NMG_anarchy
+							}
+							has_country_leader = {
+								character = NMG_Yens_Stoltenberg
+								ruling_only = yes
+							}
+						}
+					}
+					add_to_faction = NMG
+					puppet = NMG
+				}
 
 				load_focus_tree = anarchy_focus_tree
 
@@ -741,6 +986,21 @@ country_event = {
 				} 
 			}
 		}
+	}
+}
+
+country_event = {
+	
+	id = roh_crisis_info.21 
+	title = roh_crisis_info.21.t 
+	desc = roh_crisis_info.21.d 
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	
+	option = {
+		name = roh_crisis_info.21.a
 	}
 }
 

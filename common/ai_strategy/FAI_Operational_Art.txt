@@ -1,0 +1,147 @@
+FAI_pursuit_window = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		NOT = { FAI_mobile_doctrine = yes }
+		FAI_free_to_attack = yes
+		FAI_can_sustain_push = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = FAI_pursuit_@PREV
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = 25
+	}
+}
+
+FAI_pursuit_window_blitz = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_mobile_doctrine = yes
+		FAI_free_to_attack = yes
+		FAI_can_sustain_push = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = FAI_pursuit_@PREV
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = 40
+	}
+}
+
+FAI_economy_of_force = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		any_enemy_country = {
+			ROOT = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+		value = 30
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				NOT = { check_variable = { FAI_fb_@PREV > 1.5 } }
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = -20
+	}
+}
+
+FAI_salient_pincers = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_no_crisis_hold = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			has_state_flag = FAI_salient_shoulder
+			NOT = { has_state_flag = FAI_salient_tip }
+		}
+		value = 60
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			has_state_flag = FAI_salient_tip
+		}
+		value = -60
+	}
+}
+
+FAI_escape_encirclement = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			has_state_flag = FAI_pocket_risk
+		}
+		value = -50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			has_state_flag = FAI_pocket_neck
+			NOT = { has_state_flag = FAI_pocket_risk }
+		}
+		value = 40
+	}
+}
+
+FAI_personality_blitz = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_mobile_doctrine = yes
+		FAI_free_to_attack = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+}

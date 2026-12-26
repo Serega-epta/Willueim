@@ -1,0 +1,38 @@
+will_you_concentrate_troops = {
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+}
+
+civil_war_no_garrison = {
+	enable = {
+		has_civil_war = yes
+		NOT = {
+			any_enemy_country = {
+				has_civil_war = no
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = garrison
+		value = -9999
+	}
+}
+
+garrison_is_meme_at_low_world_tension = {
+	enable = {
+		threat < 0.15
+		has_war = no
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = garrison
+		value = -9999
+	}
+}

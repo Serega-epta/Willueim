@@ -1,0 +1,104 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				add_dynamic_modifier = { modifier = BM_AI_minimum_training_fix }
+				set_variable = { BM_AI_minimum_training_level_fix_var = 0.7 }
+				set_variable = { BM_AI_training_time_army_factor_fix_var = -0.33 }
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			FAI_front_balance_on_capture = yes
+		}
+	}
+
+	on_declare_war = {
+		effect = {
+			FAI_front_balance_reset_pair = yes
+			ROOT = {
+				set_country_flag = { flag = FAI_recent_wardec value = 1 days = 90 }
+				clr_country_flag = FAI_op_pause_timer
+			}
+			FROM = {
+				set_country_flag = { flag = FAI_recent_wardec value = 1 days = 90 }
+				clr_country_flag = FAI_op_pause_timer
+				clr_country_flag = FAI_op_push_window
+				if = {
+					limit = {
+						PREV = { strength_ratio = { tag = PREV ratio > 1.25 } }
+					}
+					set_country_flag = { flag = FAI_hold_against_@PREV value = 1 days = 60 }
+					set_country_flag = { flag = FAI_counter_target_@PREV value = 1 days = 90 }
+				}
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { ROOT = { has_capitulated = yes } }
+				ROOT = {
+					every_enemy_country = {
+						limit = { has_capitulated = no }
+						set_country_flag = { flag = FAI_momentum value = 1 days = 45 }
+					}
+				}
+			}
+			if = {
+				limit = { FROM = { has_capitulated = yes } }
+				FROM = {
+					every_enemy_country = {
+						limit = { has_capitulated = no }
+						set_country_flag = { flag = FAI_momentum value = 1 days = 45 }
+					}
+				}
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { is_ai = yes has_war = yes }
+				FAI_monthly_air_update = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_war = yes }
+				FAI_num_fighters_deployed = yes
+				FAI_casualty_update = yes
+			}
+			else = {
+				FAI_casualty_update = yes
+			}
+			if = {
+				limit = { is_ai = yes }
+				FAI_weekly_air_update = yes
+				FAI_front_balance_decay = yes
+				FAI_army_trend_update = yes
+			}
+			if = {
+				limit = { is_ai = yes has_war = yes }
+				FAI_exchange_ratio_update = yes
+				FAI_map_awareness_update = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+				FAI_operational_pause_update = yes
+			}
+		}
+	}
+}

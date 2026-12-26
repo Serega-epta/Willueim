@@ -1,0 +1,448 @@
+protect_homeland = {
+	enable = { surrender_progress > 0.50 }
+	abort = {
+		OR = {
+			surrender_progress < 0.30
+			has_capitulated = yes
+		}
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = { is_core_of = FROM.FROM }
+		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = { NOT = { is_core_of = FROM.FROM } }
+		value = -50
+	}
+}
+
+FAI_core_priority_1 = {
+	enable = { surrender_progress > 0.25 }
+	abort = {
+		OR = {
+			surrender_progress < 0.15
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = { type = dont_defend_ally_borders value = 50 }
+}
+
+FAI_core_priority_2 = {
+	enable = { surrender_progress > 0.50 }
+	abort = {
+		OR = {
+			surrender_progress < 0.40
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = { type = dont_defend_ally_borders value = 200 }
+}
+
+FAI_core_priority_3 = {
+	enable = { surrender_progress > 0.75 }
+	abort = {
+		OR = {
+			surrender_progress < 0.60
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = { type = dont_defend_ally_borders value = 2000 }
+}
+
+FAI_core_priority_4 = {
+	enable = { surrender_progress > 0.90 }
+	abort = {
+		OR = {
+			surrender_progress < 0.75
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = { type = dont_defend_ally_borders value = 9999 }
+}
+
+FAI_core_priority_civil_war = {
+	enable = {
+		has_civil_war = yes
+		any_state = {
+			is_core_of = ROOT
+			controller = { has_war_with = ROOT }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = dont_defend_ally_borders value = 9999 }
+}
+
+end_pocket = {
+	enable = { has_war = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state_trigger = {
+			OR = {
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+				controller = { has_war_with = FROM.FROM }
+			}
+			all_neighbor_state = {
+				controller = { NOT = { has_war_with = FROM.FROM } }
+			}
+		}
+		ratio = 0.5
+		priority = 9000
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+				controller = { has_war_with = FROM.FROM }
+			}
+			all_neighbor_state = {
+				controller = { NOT = { has_war_with = FROM.FROM } }
+			}
+		}
+		value = 40
+	}
+}
+
+forced_check_omega_lul = {
+	enable = { has_war = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			NOT = {
+				any_province_building_level = {
+					province = { all_provinces = yes }
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = -5
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				is_capital = yes
+				any_neighbor_state = { is_capital = yes }
+			}
+		}
+		value = 15
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_capital = yes
+			owner = { tag = FROM.FROM }
+		}
+		value = 50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			any_neighbor_state = {
+				any_province_building_level = {
+					province = { all_provinces = yes }
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = 10
+	}
+}
+
+FAI_empty_enemy_front_state_rush = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = { is_controlled_by = FROM.FROM }
+			controller = {
+				divisions_in_state = { state = PREV size < 1 }
+			}
+		}
+		value = 100
+	}
+}
+
+FAI_finish_weak_defended_state = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+		alliance_strength_ratio > 1.0
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = { is_controlled_by = FROM.FROM }
+			controller = {
+				divisions_in_state = { state = PREV size < 4 }
+			}
+		}
+		value = 25
+	}
+}
+
+FAI_encirclement_cut_push = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = { is_controlled_by = FROM.FROM }
+			any_neighbor_state = {
+				is_controlled_by = FROM
+				all_neighbor_state = {
+					OR = {
+						controller = { NOT = { has_war_with = FROM.FROM } }
+						AND = {
+							is_controlled_by = FROM
+							any_neighbor_state = { is_controlled_by = FROM.FROM }
+						}
+					}
+				}
+			}
+		}
+		value = 35
+	}
+}
+
+FAI_thin_enemy_front_gap_push = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = { is_controlled_by = FROM.FROM }
+			controller = {
+				divisions_in_state = { state = PREV size < 2 }
+			}
+		}
+		value = 40
+	}
+}
+
+FAI_counter_window = {
+	enable = {
+		NOT = { has_country_flag = FAI_army_shrinking }
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		alliance_strength_ratio > 0.9
+		any_enemy_country = {
+			PREV = {
+				has_country_flag = { flag = FAI_counter_target_@PREV days > 60 }
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = { flag = FAI_counter_target_@PREV days > 60 }
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = 25
+	}
+}
+
+FAI_faction_rescue = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_capitulated = no
+		surrender_progress < 0.05
+		any_allied_country = {
+			has_war = yes
+			has_capitulated = no
+			surrender_progress > 0.15
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_defend_ally_borders value = 40 }
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			owner = {
+				NOT = { tag = FROM.FROM }
+				is_in_faction_with = FROM.FROM
+				has_capitulated = no
+				surrender_progress > 0.15
+			}
+		}
+		value = 25
+	}
+}
+
+FAI_man_ally_borders = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_capitulated = no
+		surrender_progress < 0.05
+		is_in_faction = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			controller = { has_war_with = FROM.FROM }
+			any_neighbor_state = {
+				owner = {
+					NOT = { tag = FROM.FROM }
+					is_in_faction_with = FROM.FROM
+				}
+			}
+		}
+		value = 30
+	}
+	ai_strategy = { type = force_defend_ally_borders value = 15 }
+}
+
+FAI_crush_weak_enemy = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		NOT = { alliance_strength_ratio < 0.9 }
+		any_enemy_country = {
+			strength_ratio = { tag = ROOT ratio < 0.35 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			strength_ratio = { tag = FROM ratio < 0.35 }
+			FROM = { NOT = { check_variable = { FAI_fb_@PREV < -1.5 } } }
+		}
+		value = 60
+	}
+}
+
+FAI_chain_crush_momentum = {
+	enable = {
+		NOT = { has_country_flag = FAI_army_shrinking }
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_country_flag = FAI_momentum
+		NOT = { alliance_strength_ratio < 0.9 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_factor value = 10 }
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			strength_ratio = { tag = FROM ratio < 1.0 }
+			FROM = { NOT = { check_variable = { FAI_fb_@PREV < -1.5 } } }
+		}
+		value = 30
+	}
+}
+
+FAI_hold_contested_fronts = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			NOT = { has_state_flag = FAI_pocket_risk }
+			FROM.FROM = {
+				divisions_in_state = { state = PREV size < 2 }
+			}
+			any_neighbor_state = {
+				is_controlled_by = FROM
+				FROM = {
+					divisions_in_state = { state = PREV size > 1 }
+				}
+			}
+		}
+		value = 20
+	}
+}
+
+FAI_front_balance_reinforce = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV < -1.5 } }
+		}
+		value = 25
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+		value = 20
+	}
+}

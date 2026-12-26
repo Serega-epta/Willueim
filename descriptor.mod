@@ -88,6 +88,6 @@ tags={
 	"Sound"
 	"Technologies"
 }
-name="The Requiem of Humankind: Open Alpha "
+name="The Requiem of Humankind: Open Alpha"
 supported_version="1.20.*"
 path="mod/RoH/"
