@@ -39,64 +39,6 @@ d_collaboration = {
 	}
 }
 
-d_add_fake_armies = {
-	if = {
-		# create template if not exist
-		limit = {
-			not = {
-				has_country_flag = fake_intel_template_created
-			}
-		}
-		division_template = {
-			name = "Fake Intel Division"
-			
-			is_fake_intel_division = yes
-			is_locked = yes
-			regiments = {
-				fake_intel_unit = { x = 0 y = 0 }
-			}
-		}
-		set_country_flag = fake_intel_template_created
-	}
-	
-	# give it an id and store id & current date so it can be deleted later
-	if = {
-		limit = { NOT = { has_variable = fake_intel_id } }
-		set_variable = { fake_intel_id = 1000 }
-	}
-	set_temp_variable = { id_to_set = fake_intel_id }
-	add_to_variable = { fake_intel_id = 1 }
-	add_to_array = {
-		fake_intel_ids_to_delete = id_to_set
-	}
-	set_variable = { num_days_for_fake_intel_id@var:id_to_set = global.num_days }
-	
-	# minimum of 0.25 of current armies or 24
-	set_temp_variable = { num_to_create = num_armies }
-	multiply_temp_variable = { num_to_create = 0.25 }
-	round_temp_variable = num_to_create
-	add_to_temp_variable = { num_to_create = 1 }
-	clamp_temp_variable = {
-		var = num_to_create
-		min = 24
-	}
-	
-	# create actual units
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Fake Intel Division\" start_experience_factor = 0.5" 
-			owner = PREV
-			count = num_to_create
-			id = id_to_set
-		}
-	}
-	
-	# will delete them after 90 days
-	country_event = { id = lar_fake_intel_units.1 days = 90 }
-	
-	log = "Done"
-}
-
 #############################
 ### MISC CONSOLE COMMANDS ###
 #############################
@@ -107,16 +49,6 @@ d_retire_country_leader = {
 		log = "Character [THIS.GetName] retired from [ROOT.GetNameDef]"
 	}
 	retire_country_leader = yes
-}
-
-d_clear_tech = {
-	set_technology = { improved_infantry_weapons = 0 popup = no }
-	log = "tech reset: improved_infantry_weapons"
-}
-
-d_add_tech = {
-	set_technology = { improved_infantry_weapons = 1 popup = no }
-	log = "tech researched: improved_infantry_weapons"
 }
 
 d_spawn_3D_models = {
@@ -220,22 +152,6 @@ d_gls = {
 			id = GLS_power_balance
 			left_side = victor_side
 			right_side = vladimir_side
-		}
-	}
-}
-#change filters if u need
-d_doc = {
-	ROOT = {
-		add_daily_mastery = {
-			amount = 5                        # Amount of mastery to add per day
-			days = 90                           # Number of days to apply the daily mastery gain for
-			name = [loc]                        # Loc key - will be used in descriptions to show the source of the mastery gain
-
-			# FILTERS:
-			folder = land                       # Optional - will filter by tracks in the specified folder
-			grand_doctrine = mobile_warfare     # Optional - will filter by tracks in folders with the specified grand doctrine
-			sub_doctrine = mobile_infantry      # Optional - will filter by tracks with the specified subdoctrine
-			track = infantry                    # Optional - will filter by tracks of the specified type
 		}
 	}
 }

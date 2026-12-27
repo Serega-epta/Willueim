@@ -104,34 +104,7 @@ leader_traits = {
 	imperial_sanction = {
 		random = no
 
-		targeted_modifier = {
-			tag = CHI
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = PRC
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = SHX
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = GXC
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = YUN
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = XSM
-			generate_wargoal_tension_against = 0.75
-		}
-		targeted_modifier = {
-			tag = SIK
-			generate_wargoal_tension_against = 0.75
-		}
+		
 
 		ai_will_do = {
 			factor = 1
@@ -2231,7 +2204,6 @@ leader_traits = {
 		resistance_growth_on_our_occupied_states = 0.25
 		# mobilization_laws_cost_factor = -0.25
 		# economy_cost_factor = -0.25
-		theorist_cost_factor = -0.25
 
 		ai_will_do = {
 			factor = 1
@@ -2647,9 +2619,6 @@ leader_traits = {
 		random = no
 		sprite = 5
 		conscription_factor = 0.03
-		modifier_army_sub_unit_militia_defence_factor = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.05
-		modifier_army_sub_unit_militia_max_org_factor = 0.05
 		drift_defence_factor = 0.15
 	}
 
@@ -4266,7 +4235,6 @@ leader_traits = {
 		autonomy_manpower_share = 0.15
 		subjects_autonomy_gain = -0.15
 		puppet_cost_factor = -0.1
-		modifier_army_sub_unit_militia_max_org_factor = 0.1
 	}
 
 	#MUSSOLINI TAKING OVER MINISTERIAL POSITIONS
@@ -4545,9 +4513,6 @@ leader_traits = {
 		random = no 
 		
 		war_support_factor = 0.1
-		modifier_army_sub_unit_mountaineers_attack_factor = 0.1
-		modifier_army_sub_unit_mountaineers_speed_factor = 0.1
-		modifier_army_sub_unit_mountaineers_max_org_factor = 0.15
 		
 		ai_will_do = {
 			factor = 1
@@ -4614,7 +4579,6 @@ leader_traits = {
 		resistance_target_on_our_occupied_states = 0.1
 		boost_ideology_mission_factor = 0.15
 		operative_slot = 1
-		modifier_army_sub_unit_militia_defence_factor = 0.05
 	}
 
 	gallo = {
@@ -4623,7 +4587,6 @@ leader_traits = {
 		send_volunteer_size = 3
 		air_volunteer_cap = 1
 		# communism_drift = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.03
 	}
 
 	minister_of_posts_and_telegraphs = {
@@ -6586,8 +6549,6 @@ leader_traits = {
 		random = no 
 		sprite = 18
 
-		modifier_army_sub_unit_militia_attack_factor = 0.05
-		modifier_army_sub_unit_militia_defence_factor = 0.1
 		army_core_defence_factor = 0.1
 		political_power_factor = 0.05
 	}
@@ -10177,7 +10138,6 @@ leader_traits = {
 		sprite = 13
 		# fascism_drift = 0.1
 		conscription_factor = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.05
 	}
 
 	HUN_the_hungarian_lenin = {
@@ -11582,8 +11542,6 @@ leader_traits = {
 		random = no
 		
 		consumer_goods_factor = -0.05
-		production_speed_energy_infrastructure_factor = 0.10
-		production_speed_industrial_infrastructure_factor = 0.10
 		out_of_power_impact_factor = 0.25
 
 		ai_will_do = {
@@ -12359,7 +12317,6 @@ leader_traits = {
 		# neutrality_drift = 0.03
 		# fascism_drift = 0.05
 		war_support_factor = 0.1
-		modifier_army_sub_unit_militia_attack_factor = 0.05
 		conscription = 0.005
 		
 	}
@@ -12370,8 +12327,6 @@ leader_traits = {
 		random = no #only for Franz Winkler
 		sprite = 18
 
-		modifier_army_sub_unit_militia_attack_factor = 0.1
-		modifier_army_sub_unit_militia_defence_factor = 0.1
 		army_core_defence_factor = 0.05
 		war_support_factor = 0.1
 
@@ -12515,7 +12470,6 @@ leader_traits = {
 
 		# communism_drift = 0.05
 		war_support_factor = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.1
 	}
 
 	AUS_reknowned_architecht = {
@@ -13251,7 +13205,6 @@ leader_traits = {
 		non_core_manpower = 0.03
 		resistance_garrison_penetration_chance = -0.1
 		resistance_growth = -0.05
-		modifier_army_sub_unit_militia_max_org_factor = 0.1
 	}
 
 	GER_monarchist_jurist = { #Wilhelm von Gayl
@@ -13372,9 +13325,6 @@ leader_traits = {
 		# communism_drift = 0.1
 		political_power_factor = 0.05
 		war_support_factor = 0.05
-		modifier_army_sub_unit_militia_defence_factor = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.05
-		modifier_army_sub_unit_militia_max_org_factor = 0.05
 	}
 
 	GER_workers_educator = { #Duncker
@@ -13771,7 +13721,6 @@ leader_traits = {
 		political_power_gain = 0.25 #Common for all fuhrers (inlcuding Hitler after Fuhrerprinzip)
 
 		advisor_cost_factor = -0.5
-		theorist_cost_factor = -0.25
 		army_chief_cost_factor = -0.25
 		navy_chief_cost_factor = -0.25
 		air_chief_cost_factor = -0.25
@@ -13841,9 +13790,6 @@ leader_traits = {
 		political_power_factor = 0.05
 		party_popularity_stability_factor = 0.1
 		war_support_factor = 0.1
-		modifier_army_sub_unit_militia_defence_factor = 0.05
-		modifier_army_sub_unit_militia_attack_factor = 0.05
-		modifier_army_sub_unit_militia_max_org_factor = 0.05
 	}
 
 	GER_pragmatic_trade_unionist = { #Brandler
@@ -18266,8 +18212,6 @@ leader_traits = {
 
 		#production_speed_infrastructure_factor = 0.15
 		# tank_manufacturer_cost_factor = -0.15
-		production_speed_energy_infrastructure_factor = 0.15
-		production_speed_industrial_infrastructure_factor = 0.15
 	}
 
 	CZE_nationalistic_agitating_academic = {
@@ -18345,7 +18289,6 @@ leader_traits = {
 		coordination_bonus = 0.02
 		land_reinforce_rate = 0.02
 		#civilian_intel_to_others = -5
-		production_speed_industrial_infrastructure_factor = 0.10
 		production_speed_energy_infrastructure_factor = 0.10
 	}
 
