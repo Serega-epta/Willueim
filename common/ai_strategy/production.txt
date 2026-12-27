@@ -70,3 +70,97 @@ offencive_production = {
 		value = 20
 	}
 }
+
+air_fighter_production = {
+	enable = {
+		num_of_military_factories > 9
+		has_tech = pre_war_fighter
+	}
+	abort = {
+		OR = {
+			num_of_military_factories < 10 #we can`t afford air
+			#we no longer need fighters
+			has_equipment = { 
+				mass_fighter_airframe > 250
+			}
+			has_equipment = {
+				spec_fighter_airframe > 250
+			}
+		}
+	}
+	ai_strategy = {
+		type = air_factory_balance
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 1
+	}
+}
+air_cas_production = {
+	enable = {
+		num_of_military_factories > 9
+		OR = {
+			has_tech = basic_mass_helicopter
+			has_tech = basic_specialized_helicopter
+		}
+	}
+	abort = {
+		OR = {
+			num_of_military_factories < 10 #we can`t afford air
+			has_equipment = { #we no longer need cas
+				spec_heli_airframe > 250
+			}
+			has_equipment = { #we no longer need cas
+				mass_heli_airframe > 250
+			}
+		}
+	}
+	ai_strategy = {
+		type = air_factory_balance
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cas
+		value = 1
+	}
+}
+air_drone_production = {
+	enable = {
+		num_of_military_factories > 9
+		has_tech = prewar_drone
+	}
+	abort = {
+		OR = {
+			num_of_military_factories < 10 #we can`t afford air
+			has_equipment = { #we no longer need drones
+				pre_war_attack_drone_equipment > 250
+			}
+			has_equipment = { #we no longer need drones
+				pre_war_kamikaze_drone_equipment > 250
+			}
+		}
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = pre_war_attack_drone_equipment
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = pre_war_kamikaze_drone_equipment
+		value = 1
+	}
+}
