@@ -4,12 +4,6 @@ oob = CRW
 set_technology = {
 	infantry_weapons = 1
 	civilian_clothing = 1
-	tech_support = 1
-	pre_war_OPV = 1
-	gw_artillery = 1
-	instruments_of_any_era = 1
-	basic_train = 1
-	motorised_infantry = 1
 }
 set_research_slots = 2
 set_convoys = 0
@@ -25,11 +19,6 @@ add_equipment_to_stockpile = {
 	amount = 1500
 	producer = CRW
 }
-add_equipment_to_stockpile = {
-	type = support_equipment_1
-	amount = 200
-	producer = CRW
-}
 set_politics = {
 	ruling_party = free_people
 	elections_allowed = no
@@ -38,5 +27,6 @@ set_popularities = {
 	free_people = 100
 }
 recruit_character = CRW_Leader
+recruit_character = CRW_Ruslan_Fateev
 
 add_ideas = CRW_Despair_of_Doomed

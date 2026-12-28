@@ -1,0 +1,49 @@
+focus_tree = {
+	id = CRW_phase_one
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = IMP
+		}
+	}
+	focus = {
+		id = CRW_hot_dry_wind
+		#icon = 
+		cost = 3
+		x = 3
+		y = 0
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_split
+		#icon = 
+		cost = 3
+		relative_position_id = CRW_hot_dry_wind
+		prerequisite = {
+			focus = CRW_hot_dry_wind
+		}
+		x = 3
+		y = 0
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = AZB
+					has_character = CRW_Ruslan_Fateev
+				}
+				set_nationality = {
+					target_country = AZB
+					character = CRW_Ruslan_Fateev
+				}
+			}
+		}
+	}
+}

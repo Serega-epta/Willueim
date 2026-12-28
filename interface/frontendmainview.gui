@@ -173,7 +173,18 @@ guiTypes = {
 	### MAIN MENU PANEL (bottom)
 	containerWindowType = {
 		name ="mainmenu_panel_bottom"
-		position = { x=0 y=368 }
+		position = { x=-400 y=368 }
+		show_position = {
+			x = 0
+			y = 368
+		}
+		hide_position = { 
+			x = -400
+			y = 368
+		}
+		show_animation_type = accelerated
+		hide_animation_type = decelerated
+		animation_time = 500
 		size = { width = 1045 height = 1080 }
 		Orientation = CENTER
 		Origo = center
@@ -266,7 +277,18 @@ guiTypes = {
 	containerWindowType = {
 		name = "mainmenu_single_player"
 		position = { x=0 y=368 }
-		size = { width = 1920 height = 1080 }
+		show_position = {
+			x = -400
+			y = 368
+		}
+		hide_position = { 
+			x = 0
+			y = 368
+		}
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 500
+		size = { width = 1045 height = 1080 }
 		Orientation = CENTER
 		Origo = center
 		
@@ -274,7 +296,6 @@ guiTypes = {
 			name = "Background"	
 			spriteType ="GFX_main_menu"
 			position = { x=-13 y=-368 }
-			allwaystransparent = yes
 		}	
 		
 		ButtonType = {
