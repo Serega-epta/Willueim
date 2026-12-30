@@ -580,7 +580,7 @@ country_event = {
 					}
 				}
 			}
-			else if = {
+			else_if = {
 				limit = {
 					ARM = {
 						exist = yes
@@ -930,7 +930,6 @@ country_event = {
 						tag = AMZ
 						tag = ARC
 						tag = BST
-						tag = NMG
 						tag = SWI
 						tag = BLK
 						tag = SCO
@@ -939,51 +938,39 @@ country_event = {
 						tag = IRN
 						tag = SWE
 					}
+					exists = yes
 				}
 				declare_war_on = {
 					target = GER
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = IMP
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = LPC
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = NMG
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = POL
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = FRA
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = IBR
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 				declare_war_on = {
 					target = ITA
 					type = annex_everything
-					name = "WAR_OF_BROKEN"
-				}
-				declare_war_on = {
-					target = NMG
-					type = annex_everything
-					name = "WAR_OF_BROKEN"
 				}
 			}
 			goto_province = 6380
@@ -1317,7 +1304,7 @@ news_event = {
 			add_political_power = -100
 			add_war_support = -0.1
 			random_unit_leader = {
-				retire_character = PREV
+				retire = yes
 			}
 			64 = {
 				set_building_level = {
