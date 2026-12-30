@@ -1,0 +1,43 @@
+CRW_overpopulation_category = {
+	CRW_departing_population = {
+		activation = {
+			has_country_flag = CRW_overpopulation_flag
+		}
+		available = {
+			check_variable = {
+				max_manpower_k < 20
+			}
+		}
+		is_good = no
+		days_mission_timeout = 90 	
+		selectable_mission = no
+		complete_effect = {
+			remove_dynamic_modifier = {
+				modifier = CRW_overpopulation
+			}
+			clr_country_flag = CRW_overpopulation_flag
+		}
+		timeout_effect = {
+			random_owned_state = {
+				limit = {
+					state_population > 500
+				}
+				add_manpower = -500
+			}
+			200 = {
+				add_manpower = 500
+			}
+			if = {
+				limit = {
+					check_variable = {
+						max_manpower_k < 20
+					}
+				}
+				remove_dynamic_modifier = {
+					modifier = CRW_overpopulation
+				}
+				clr_country_flag = CRW_overpopulation_flag
+			}
+		}
+	}
+}

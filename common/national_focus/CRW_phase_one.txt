@@ -7,10 +7,14 @@ focus_tree = {
 			tag = IMP
 		}
 	}
+	continuous_focus_position = {
+		x = 700
+		y = 250
+	}
 	focus = {
 		id = CRW_hot_dry_wind
 		#icon = 
-		cost = 3
+		cost = 10
 		x = 3
 		y = 0
 		ai_will_do = {
@@ -23,13 +27,13 @@ focus_tree = {
 	focus = {
 		id = CRW_split
 		#icon = 
-		cost = 3
+		cost = 10
 		relative_position_id = CRW_hot_dry_wind
 		prerequisite = {
 			focus = CRW_hot_dry_wind
 		}
-		x = 3
-		y = 0
+		x = 0
+		y = 1
 		ai_will_do = {
 			base = 10
 		}
@@ -44,6 +48,125 @@ focus_tree = {
 					character = CRW_Ruslan_Fateev
 				}
 			}
+		}
+	}
+	focus = {
+		id = CRW_take_away
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_split
+		prerequisite = {
+			focus = CRW_split
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_no_division
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_take_away
+		prerequisite = {
+			focus = CRW_take_away
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_neo_leadership
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_no_division
+		prerequisite = {
+			focus = CRW_no_division
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_doomed
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_neo_leadership
+		prerequisite = {
+			focus = CRW_neo_leadership
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_iron_rooks
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_doomed
+		prerequisite = {
+			focus = CRW_doomed
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = CRW_warrior_culture
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_iron_rooks
+		prerequisite = {
+			focus = CRW_iron_rooks
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_ideas = CRW_brave_hearts
+		}
+	}
+	focus = {
+		id = CRW_question_to_oneself
+		#icon = 
+		cost = 10
+		relative_position_id = CRW_warrior_culture
+		prerequisite = {
+			focus = CRW_warrior_culture
+		}
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			
 		}
 	}
 }
