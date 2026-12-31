@@ -5,25 +5,28 @@ PMD_state_of_district = {
 			country_exists = NMG
 		}
 		ai_will_do = {
-			base = 75
-			modifier ={
-				check_variable ={
-					provisions_var > mental_well_being_var
-				}
-				add = 100
+			base = 5
+			modifier = {
+				check_variable = { mental_well_being_var < 35 }
+				add = 80
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				add = 500
 			}
 		}
 		cost = 25
 		days_re_enable = 30
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 5
+				var = mental_well_being_var
+				value = 5
 				tooltip = add_5_mental_tt
 			}
 			add_war_support = 0.05
 		}
 	}
+
 	PMD_conduct_drill = {
 		priority = 0
 		available = {
@@ -32,21 +35,16 @@ PMD_state_of_district = {
 		cost = 50
 		days_re_enable = 30
 		ai_will_do = {
-			base = 10
-			modifier ={
-				set_temp_variable = {
-					temp = mental_well_being_var
-				}
-				set_temp_variable = {
-					temp2 = mental_well_being_change_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp < 4
-				}
-				add = 100
+			base = 5
+			modifier = {
+				set_temp_variable = { temp_m = mental_well_being_change_var }
+				multiply_temp_variable = { temp_m = -5 }
+				check_variable = { mental_well_being_var < temp_m }
+				add = 85
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				add = 450
 			}
 		}
 		remove_effect = {
@@ -58,6 +56,7 @@ PMD_state_of_district = {
 			add_stability = -0.02
 		}
 	}
+
 	PMD_conduct_exercises = {
 		priority = 0
 		available = {
@@ -66,28 +65,35 @@ PMD_state_of_district = {
 		cost = 50
 		days_re_enable = 30
 		ai_will_do = {
-			base = 20
-			modifier ={
-				check_variable ={
-					provisions_var < mental_well_being_var
-				}
-				add = -100
+			base = 5
+			modifier = {
+				check_variable = { mental_well_being_var < 30 }
+				add = 70
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				add = 400
+			}
+			modifier = {
+				check_variable = { provisions_var < 12 }
+				factor = 0
 			}
 		}
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 5
+				var = mental_well_being_var
+				value = 5
 				tooltip = add_5_mental_tt
 			}
 			army_experience = 5
 			add_to_variable = {
-    			var = provisions_var
-    			value = -2
+				var = provisions_var
+				value = -2
 				tooltip = remove_2_food_tt
 			}
 		}
 	}
+
 	PMD_carry_out_rotation_in_warehouse = {
 		priority = 0
 		available = {
@@ -96,58 +102,50 @@ PMD_state_of_district = {
 		cost = 25
 		days_re_enable = 30
 		ai_will_do = {
-			base = 30
-			modifier ={
-				check_variable ={
-					provisions_var < mental_well_being_var
-				}
-				add = -100
+			base = 10
+			modifier = {
+				check_variable = { mental_well_being_var < 35 }
+				add = 80
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				add = 450
+			}
+			modifier = {
+				check_variable = { provisions_var < 12 }
+				factor = 0
 			}
 		}
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 5
+				var = mental_well_being_var
+				value = 5
 				tooltip = add_5_mental_tt
 			}
 			army_experience = 5
 			add_to_variable = {
-    			var = provisions_var
-    			value = -1
+				var = provisions_var
+				value = -1
 				tooltip = remove_1_food_tt
 			}
 		}
 	}
+
 	PMD_increase_rations = {
 		priority = 0
 		ai_will_do = {
-			base = -1
-			modifier ={
-				set_temp_variable = {
-					temp = mental_well_being_var
-				}
-				set_temp_variable = {
-					temp2 = mental_well_being_change_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp < 4
-				}
-				set_temp_variable = {
-					temp = provisions_var
-				}
-				set_temp_variable = {
-					temp2 = consumption_of_provisions_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp > 8
-				}
-				add = 100
+			base = 0
+			modifier = {
+				set_temp_variable = { temp_m = mental_well_being_change_var }
+				multiply_temp_variable = { temp_m = -5 }
+				check_variable = { mental_well_being_var < temp_m }
+
+				set_temp_variable = { temp_f = consumption_of_provisions_var }
+				add_to_temp_variable = { temp_f = -1 }
+				multiply_temp_variable = { temp_f = -10 }
+				check_variable = { provisions_var > temp_f }
+
+				add = 120
 			}
 		}
 		available = {  
@@ -157,9 +155,9 @@ PMD_state_of_district = {
 			country_exists = NMG
 		}
 		cost = 0
-		days_re_enable = 1
+		days_re_enable = 3
 		remove_effect = {
-			IF = {
+			if = {
 				limit = {
 					has_idea = PMD_Decent_rations
 				}
@@ -187,47 +185,33 @@ PMD_state_of_district = {
 				}
 			}
 			add_to_variable = {
-    			var = mental_well_being_change_var
-    			value = 1
+				var = mental_well_being_change_var
+				value = 1
 				tooltip = remove_1_mental_change_tt
 			}
 			add_to_variable = {
-    			var = consumption_of_provisions_var
-    			value = -1
+				var = consumption_of_provisions_var
+				value = -1
 				tooltip = add_1_food_change_tt
 			}
 		}
 	}
+
 	PMD_decrease_rations = {
 		priority = 0
 		ai_will_do = {
-			base = -1
-			modifier ={
-				set_temp_variable = {
-					temp = mental_well_being_var
-				}
-				set_temp_variable = {
-					temp2 = mental_well_being_change_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp > 8
-				}
-				set_temp_variable = {
-					temp = provisions_var
-				}
-				set_temp_variable = {
-					temp2 = consumption_of_provisions_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp < 4
-				}
-				add = 100
+			base = 0
+			modifier = {
+				set_temp_variable = { temp_f = consumption_of_provisions_var }
+				multiply_temp_variable = { temp_f = -5 }
+				check_variable = { provisions_var < temp_f }
+
+				set_temp_variable = { temp_m = mental_well_being_change_var }
+				add_to_temp_variable = { temp_m = -1 }
+				multiply_temp_variable = { temp_m = -10 }
+				check_variable = { mental_well_being_var > temp_m }
+
+				add = 120
 			}
 		}
 		available = { 
@@ -237,9 +221,9 @@ PMD_state_of_district = {
 			country_exists = NMG
 		}
 		cost = 0
-		days_re_enable = 1
+		days_re_enable = 3
 		remove_effect = {
-			IF = {
+			if = {
 				limit = {
 					has_idea = PMD_Good_rations
 				}
@@ -267,26 +251,29 @@ PMD_state_of_district = {
 				}
 			}
 			add_to_variable = {
-    			var = consumption_of_provisions_var
-    			value = 1
+				var = consumption_of_provisions_var
+				value = 1
 				tooltip = remove_1_food_change_tt
 			}
 			add_to_variable = {
-    			var = mental_well_being_change_var
-    			value = -1
+				var = mental_well_being_change_var
+				value = -1
 				tooltip = add_1_mental_change_tt
 			}
 		}
 	}
+
 	PMD_use_stocks_of_alcohol = {
 		priority = 0
 		ai_will_do = {
-			base = 40
-			modifier ={
-				check_variable ={
-					mental_well_being_var < provisions_var
-				}
-				add = 100
+			base = 5
+			modifier = {
+				check_variable = { mental_well_being_var < 30 }
+				add = 75
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				add = 450
 			}
 		}
 		available = {
@@ -296,23 +283,26 @@ PMD_state_of_district = {
 		days_re_enable = 30
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 5
+				var = mental_well_being_var
+				value = 5
 				tooltip = add_5_mental_tt
 			}
 			add_stability = 0.05
 			add_war_support = 0.05
 		}
 	}
+
 	PMD_send_soldiers_on_hunt = {
 		priority = 0
 		ai_will_do = {
-			base = 70
-			modifier ={
-				check_variable ={
-					mental_well_being_var > provisions_var
-				}
-				add = 100
+			base = 10
+			modifier = {
+				check_variable = { provisions_var < 30 }
+				add = 90
+			}
+			modifier = {
+				check_variable = { provisions_var < 12 }
+				add = 500
 			}
 		}
 		available = {
@@ -322,41 +312,25 @@ PMD_state_of_district = {
 		days_re_enable = 30
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 5
+				var = mental_well_being_var
+				value = 5
 				tooltip = add_5_mental_tt
 			}
 			add_to_variable = {
-    			var = provisions_var
-    			value = 2
+				var = provisions_var
+				value = 2
 				tooltip = add_2_food_tt
 			}
 		}
 	}
+
 	PMD_concentrate_our_forces = {
-		priority = 0
+		priority = 10
 		ai_will_do = {
-			base = 80
-			modifier ={
-				check_variable ={
-					provisions_var > 20
-				}
-				add = 100
-			}
-			modifier ={
-				set_temp_variable = {
-					temp = provisions_var
-				}
-				set_temp_variable = {
-					temp2 = consumption_of_provisions_var
-				}
-				divide_temp_variable = {
-					temp = temp2
-				}
-				check_variable = {
-					temp < 4
-				}
-				add = -1000
+			base = 150
+			modifier = {
+				check_variable = { provisions_var < 12 }
+				factor = 0
 			}
 		}
 		available = {
@@ -365,24 +339,24 @@ PMD_state_of_district = {
 		visible = { 
 			has_completed_focus = PMD_Reliable_Shield_of_Motherland
 			check_variable = {
-    			concentrate_our_efforts_var < 4
+				concentrate_our_efforts_var < 4
 			}
 		}
 		cost = 50
 		days_re_enable = 30
 		remove_effect = {
 			add_to_variable = {
-    			var = concentrate_our_efforts_var
-    			value = 1
+				var = concentrate_our_efforts_var
+				value = 1
 			}
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = 1
+				var = mental_well_being_var
+				value = 1
 				tooltip = add_1_mental_tt
 			}
 			add_to_variable = {
-    			var = provisions_var
-    			value = -2
+				var = provisions_var
+				value = -2
 				tooltip = remove_2_food_tt
 			}
 			random_owned_state = {
@@ -393,15 +367,22 @@ PMD_state_of_district = {
 			}
 		}
 	}
+
 	PMD_carry_out_surplus_appropriation = {
 		priority = 0
 		ai_will_do = {
-			base = 20
-			modifier ={
-				check_variable ={
-					mental_well_being_var > provisions_var
-				}
-				add = 100
+			base = 0
+			modifier = {
+				check_variable = { provisions_var < 20 }
+				add = 110
+			}
+			modifier = {
+				check_variable = { provisions_var < 12 }
+				add = 500
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				factor = 0
 			}
 		}
 		available = {
@@ -410,37 +391,36 @@ PMD_state_of_district = {
 		visible = { 
 			has_completed_focus = PMD_Everything_for_front
 			check_variable = {
-    			carry_out_surplus_appropriation_var < 4
+				carry_out_surplus_appropriation_var < 4
 			}
 		}
 		cost = 50
 		days_re_enable = 30
 		remove_effect = {
 			add_to_variable = {
-    			var = carry_out_surplus_appropriation_var
-    			value = 1
+				var = carry_out_surplus_appropriation_var
+				value = 1
 			}
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = -4
+				var = mental_well_being_var
+				value = -4
 				tooltip = remove_4_mental_tt
 			}
 			add_to_variable = {
-    			var = provisions_var
-    			value = 10
+				var = provisions_var
+				value = 10
 				tooltip = add_10_food_tt
 			}
 		}
 	}
+
 	PMD_outfit_expedition = {
 		priority = 0
 		ai_will_do = {
-			base = 20
-			modifier ={
-				check_variable ={
-					provisions_var < 40
-				}
-				add = -100
+			base = 40
+			modifier = {
+				check_variable = { provisions_var < 35 }
+				factor = 0
 			}
 		}
 		available = {
@@ -455,33 +435,118 @@ PMD_state_of_district = {
 			country_event = PMD_expedition.1
 		}
 	}
+
 	PMD_meat_from_mass_grave = {
-		priority = 0
+		priority = 20
 		ai_will_do = {
-			base = 1000
+			base = 0
+			modifier = {
+				check_variable = { mental_well_being_var > 55 }
+				add = 1000
+			}
 		}
 		available = {
 			country_exists = NMG
 		}
 		visible = { 
 			check_variable = {
-    			provisions_var < 6
+				provisions_var < 6
 			}
-		 }
+		}
 		cost = 25
 		fire_only_once = yes
 		remove_effect = {
 			add_to_variable = {
-    			var = mental_well_being_var
-    			value = -50
+				var = mental_well_being_var
+				value = -50
 				tooltip = remove_50_mental_tt
 			}
 			add_to_variable = {
-    			var = provisions_var
-    			value = 100
+				var = provisions_var
+				value = 100
 				tooltip = add_100_food_tt
 			}
 		}
 	}
 
+	# НОВОЕ РЕШЕНИЕ №3: Рейд за консервами в серую зону
+	PMD_raid_grey_zone = {
+		priority = 0
+		available = {
+			country_exists = NMG
+			has_manpower > 200
+		}
+		ai_will_do = {
+			base = 15
+			modifier = {
+				check_variable = { provisions_var < 25 }
+				add = 85
+			}
+			modifier = {
+				check_variable = { mental_well_being_var < 15 }
+				factor = 0
+			}
+		}
+		cost = 35
+		days_re_enable = 45
+		remove_effect = {
+			random_list = {
+				60 = {
+					add_to_variable = {
+						var = provisions_var
+						value = 8
+						tooltip = add_8_food_tt
+					}
+					add_to_variable = {
+						var = mental_well_being_var
+						value = 3
+						tooltip = add_3_mental_tt
+					}
+				}
+				30 = {
+					add_to_variable = {
+						var = mental_well_being_var
+						value = -2
+						tooltip = remove_2_mental_tt
+					}
+				}
+				10 = {
+					add_to_variable = {
+						var = mental_well_being_var
+						value = -10
+						tooltip = remove_10_mental_tt
+					}
+					add_manpower = -15
+				}
+			}
+		}
+	}
+	# НОВОЕ РЕШЕНИЕ №4: Предсмертное завещание округа (+25 менталки разово)
+	PMD_last_will_of_district = {
+		priority = 15
+		available = {
+			country_exists = NMG
+		}
+		visible = {
+			has_completed_focus = PMD_Only_OldMen_Are_Going_to_Battle
+		}
+		ai_will_do = {
+			base = 50
+			modifier = {
+				check_variable = { mental_well_being_var < 30 }
+				add = 300
+			}
+		}
+		cost = 5
+		fire_only_once = yes
+		remove_effect = {
+			add_to_variable = {
+				var = mental_well_being_var
+				value = 25
+				tooltip = add_25_mental_tt
+			}
+			add_stability = -0.15
+			add_war_support = 0.1
+		}
+	}
 }

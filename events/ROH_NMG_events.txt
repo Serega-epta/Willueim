@@ -130,7 +130,9 @@ country_event = {
 					NMG_spirit_of_revanchism
 				}
 				clr_country_flag = NMG_elections_flag
-				delete_unit = {}
+				delete_unit = {
+					disband = yes
+				}
 				PMD = { country_event = PMD_phase_one.18 }
 			}
 		}

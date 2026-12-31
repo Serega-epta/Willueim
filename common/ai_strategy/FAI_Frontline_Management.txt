@@ -68,7 +68,10 @@ FAI_core_priority_civil_war = {
 		has_civil_war = yes
 		any_state = {
 			is_core_of = ROOT
-			controller = { has_war_with = ROOT }
+			any_country = {
+				has_war_with = ROOT
+				controls_state = PREV
+			}
 		}
 	}
 	abort_when_not_enabled = yes
@@ -87,10 +90,18 @@ end_pocket = {
 					is_controlled_by = FROM.FROM
 					NOT = { is_fully_controlled_by = FROM.FROM }
 				}
-				controller = { has_war_with = FROM.FROM }
+				any_country = {
+					has_war_with = FROM.FROM
+					controls_state = PREV
+				}
 			}
 			all_neighbor_state = {
-				controller = { NOT = { has_war_with = FROM.FROM } }
+				any_country = {
+					NOT = {
+						has_war_with = FROM.FROM
+						controls_state = PREV
+					}
+				}
 			}
 		}
 		ratio = 0.5
@@ -109,10 +120,18 @@ end_pocket = {
 					is_controlled_by = FROM.FROM
 					NOT = { is_fully_controlled_by = FROM.FROM }
 				}
-				controller = { has_war_with = FROM.FROM }
+				any_country = {
+					has_war_with = FROM.FROM
+					controls_state = PREV
+				}
 			}
 			all_neighbor_state = {
-				controller = { NOT = { has_war_with = FROM.FROM } }
+				any_country = {
+					NOT = {
+						has_war_with = FROM.FROM
+						controls_state = PREV
+					}
+				}
 			}
 		}
 		value = 40
@@ -186,7 +205,7 @@ FAI_empty_enemy_front_state_rush = {
 		state_trigger = {
 			is_controlled_by = FROM
 			any_neighbor_state = { is_controlled_by = FROM.FROM }
-			controller = {
+			FROM = {
 				divisions_in_state = { state = PREV size < 1 }
 			}
 		}
@@ -207,7 +226,7 @@ FAI_finish_weak_defended_state = {
 		state_trigger = {
 			is_controlled_by = FROM
 			any_neighbor_state = { is_controlled_by = FROM.FROM }
-			controller = {
+			FROM = {
 				divisions_in_state = { state = PREV size < 4 }
 			}
 		}
@@ -231,7 +250,10 @@ FAI_encirclement_cut_push = {
 				is_controlled_by = FROM
 				all_neighbor_state = {
 					OR = {
-						controller = { NOT = { has_war_with = FROM.FROM } }
+						any_country = {
+							has_war_with = FROM.FROM
+							controls_state = PREV
+						}
 						AND = {
 							is_controlled_by = FROM
 							any_neighbor_state = { is_controlled_by = FROM.FROM }
@@ -256,7 +278,7 @@ FAI_thin_enemy_front_gap_push = {
 		state_trigger = {
 			is_controlled_by = FROM
 			any_neighbor_state = { is_controlled_by = FROM.FROM }
-			controller = {
+			FROM = {
 				divisions_in_state = { state = PREV size < 2 }
 			}
 		}
@@ -336,7 +358,10 @@ FAI_man_ally_borders = {
 	ai_strategy = {
 		type = front_unit_request
 		state_trigger = {
-			controller = { has_war_with = FROM.FROM }
+			any_country = {
+				has_war_with = FROM.FROM
+				controls_state = PREV
+			}
 			any_neighbor_state = {
 				owner = {
 					NOT = { tag = FROM.FROM }
