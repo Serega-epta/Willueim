@@ -1,0 +1,97 @@
+add_namespace = CRW_event
+country_event = {
+	id = CRW_event.1
+	title = CRW_event.1.t
+	desc = CRW_event.1.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.1.a
+		add_political_power = -50
+	}
+}
+country_event = {
+	id = CRW_event.2
+	title = CRW_event.2.t
+	desc = CRW_event.2.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.2.a
+		delete_unit_template_and_units = {
+			division_template = "Patrulnaya Diviziya"
+			disband = yes #will refund equipment and manpower
+		}
+		add_dynamic_modifier = {
+			modifier = CRW_overpopulation
+		}
+	}
+}
+country_event = {
+	id = CRW_event.3
+	title = CRW_event.3.t
+	desc = CRW_event.3.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.3.a
+	}
+}
+country_event = {
+	id = CRW_event.4
+	title = CRW_event.4.t
+	desc = CRW_event.4.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.4.a
+		country_event = CRW_event.5
+	}
+}
+country_event = {
+	id = CRW_event.5
+	title = CRW_event.5.t
+	desc = CRW_event.5.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.5.a
+		random_owned_state = {
+			limit = {
+				check_variable = {
+					state_population_k > 0.23
+				}
+			}
+			add_manpower = -230
+		}
+	}
+}
+country_event = {
+	id = CRW_event.6
+	title = CRW_event.6.t
+	desc = CRW_event.6.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.6.a
+		add_war_support = 0.2
+	}
+}
+country_event = {
+	id = CRW_event.7
+	title = CRW_event.7.t
+	desc = CRW_event.7.d
+	#picture =  
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = CRW_event.7.a
+		add_political_power = -50
+	}
+}

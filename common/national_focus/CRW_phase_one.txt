@@ -4,7 +4,7 @@ focus_tree = {
 		factor = 0
 		modifier = {
 			add = 10
-			tag = IMP
+			tag = CRW
 		}
 	}
 	continuous_focus_position = {
@@ -21,7 +21,7 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			country_event = CRW_event.1
 		}
 	}
 	focus = {
@@ -48,6 +48,7 @@ focus_tree = {
 					character = CRW_Ruslan_Fateev
 				}
 			}
+			country_event = CRW_event.2
 		}
 	}
 	focus = {
@@ -81,7 +82,7 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			country_event = CRW_event.3
 		}
 	}
 	focus = {
@@ -98,7 +99,14 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			add_ideas = {
+				slaves_labour
+				cultism
+				closed_borders
+			}
+			CRW_Leader = {
+				promote_character = new_leadership
+			}
 		}
 	}
 	focus = {
@@ -115,7 +123,7 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			country_event = CRW_event.4
 		}
 	}
 	focus = {
@@ -132,7 +140,7 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			unlock_decision_category_tooltip = CRW_raids_category
 		}
 	}
 	focus = {
@@ -166,7 +174,7 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			
+			country_event = CRW_event.6
 		}
 	}
 }

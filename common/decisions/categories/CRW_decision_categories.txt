@@ -3,18 +3,17 @@ CRW_overpopulation_category = {
 	allowed = {
 		original_tag = CRW
 	}
-	activation = {
-			AGE = {
-				OR = {
-					has_completed_focus = AGE_visit_our_comrades_slavic
-					has_completed_focus = AGE_visit_our_comrades
-				}
-			}
-			country_exists = TIP
-		}
-		available = {
-			NOT = {
-				country_exists = TIP
-			}
-		}
+	visible = {
+		has_dynamic_modifier = CRW_overpopulation
+	}
+	visible_when_empty = yes
+}
+CRW_raids_category = {
+	icon = GFX_decision_category_expedition
+	allowed = {
+		original_tag = CRW
+	}
+	visible = {
+		has_completed_focus = CRW_iron_rooks
+	}
 }
