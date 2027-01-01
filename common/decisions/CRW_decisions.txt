@@ -171,6 +171,30 @@ CRW_raids_category = {
 				}
 			}
 		}
+		ai_will_do = {
+			base = 50
+			modifier = {
+				if = {
+					limit = {
+						check_variable = {
+							CRW_raid_entropy@FROM > 0
+						}
+					}
+					set_temp_variable = {
+						ai_raid_entropy = {
+							value = 10
+							divide = CRW_raid_entropy@FROM?1
+						}
+					}
+				}
+				else = {
+					set_temp_variable = {
+						ai_raid_entropy = 1
+					}
+				}
+				factor = ai_raid_entropy
+			}
+		}
 	}
 	CRW_raid_timer = {
 		activation = {
