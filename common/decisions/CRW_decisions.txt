@@ -9,7 +9,7 @@ CRW_overpopulation_category = {
 			}
 		}
 		is_good = no
-		days_mission_timeout = 90 	
+		days_mission_timeout = 60
 		selectable_mission = no
 		complete_effect = {
 			remove_dynamic_modifier = {
@@ -19,12 +19,23 @@ CRW_overpopulation_category = {
 		timeout_effect = {
 			random_owned_state = {
 				limit = {
-					state_population > 500
+					state_population > 1000
 				}
-				add_manpower = -500
+				add_manpower = -1000
 			}
 			200 = {
-				add_manpower = 500
+				add_manpower = 1000
+				owner = {
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = CRW_first_refugees
+							}
+						}
+						country_event = CRW_event.7
+						set_country_flag = CRW_first_refugees
+					}
+				}
 			}
 			if = {
 				limit = {
@@ -36,146 +47,42 @@ CRW_overpopulation_category = {
 					modifier = CRW_overpopulation
 				}
 			}
-			if = {
-				limit = {
-					NOT = {
-						has_country_flag = CRW_first_refugees
-					}
-				}
-				country_event = CRW_event.7
-				set_country_flag = CRW_first_refugees
-			}
 		}
 	}
 }
 CRW_raids_category = {
-	CRW_state_raid = {
-		targets = {
-			838
-			855
-			862
-			841
-			840
-			843
-			837
-			844
-			137
-			200
-			848
-			234
-			852
-			864
-		}
-		state_target = yes
+	CRW_raid = {
+		target_array = global.countries
 		visible = {
 			FROM = {
 				NOT = {
-					is_owned_by = ROOT
+					has_war_with = ROOT
+				}
+				OR = {
+					is_neighbor_of = ROOT
+					any_owned_state = {
+						OR = {
+							state = 838
+							state = 855
+							state = 862
+							state = 841
+							state = 840
+							state = 843
+							state = 837
+							state = 844
+							state = 137
+							state = 200
+							state = 848
+							state = 234
+							state = 852
+							state = 864
+						}
+					}
 				}
 			}
 		}
 		days_remove = 25
-		fixed_random_seed = no
-		available = {
-			has_manpower > 500
-			has_equipment = {
-				infantry_equipment > 750
-			}
-			has_equipment = {
-    			infantry_odejda > 750
-			}
-		}
-		remove_effect = {
-			var:FROM.owner = {
-				add_opinion_modifier = {
-					target = ROOT
-					modifier = madmans
-				}
-			}
-			random_list = {
-				80 = {
-					set_temp_variable = {
-						raid_timer_adding = {
-							value = 180
-							subtract = days_mission_timeout@CRW_raid_timer
-						}
-					}
-					add_days_mission_timeout = {
-						mission = CRW_raid_timer
-						days = raid_timer_adding
-					}
-					modifier = {
-						set_temp_variable = {
-							raid_entropy = {
-								value = CRW_state_raid_entropy@FROM?0
-								multiply = -1
-							}
-						}
-						add = CRW_state_raid_entropy@FROM?0
-					}
-					subtract_from_variable = {
-						CRW_state_raid_entropy@FROM = 10
-					}
-					random_list = {
-						75 = {
-							add_equipment_to_stockpile = {
-								type = infantry_equipment
-								amount = 675
-								producer = FROM.owner
-							}
-							add_equipment_to_stockpile = {
-								type = infantry_odejda
-								amount = 675
-								producer = FROM.owner
-							}
-						}
-						25 = {
-							add_equipment_to_stockpile = {
-								type = infantry_equipment
-								amount = 900
-								producer = FROM.owner
-							}
-							add_equipment_to_stockpile = {
-								type = infantry_odejda
-								amount = 900
-								producer = FROM.owner
-							}
-						}
-					}
-				}
-				20 = {
-					modifier = {
-						add = CRW_state_raid_entropy@FROM?0
-					}
-					add_to_variable = {
-						CRW_state_raid_entropy@FROM = 25
-					}
-					add_equipment_to_stockpile = {
-						type = infantry_equipment
-						amount = 150
-						producer = ROOT
-					}
-					add_equipment_to_stockpile = {
-						type = infantry_odejda
-						amount = 150
-						producer = ROOT
-					}
-				}
-			}
-		}
-	}
-	CRW_country_raid = {
-		target_array = neighbors
-		visible = {
-			NOT = {
-				has_war_with = FROM
-				FROM = {
-					has_capitulated = yes
-				}
-			}
-		}
-		targets_dynamic = yes
-		days_remove = 25
+		days_re_enable = 180
 		fixed_random_seed = no
 		available = {
 			has_manpower > 500
@@ -208,14 +115,14 @@ CRW_raids_category = {
 					modifier = {
 						set_temp_variable = {
 							raid_entropy = {
-								value = CRW_state_raid_entropy@FROM?0
+								value = CRW_raid_entropy@FROM?0
 								multiply = -1
 							}
 						}
-						add = CRW_state_raid_entropy@FROM?0
+						add = CRW_raid_entropy@FROM?0
 					}
 					subtract_from_variable = {
-						CRW_state_raid_entropy@FROM = 10
+						CRW_raid_entropy@FROM = 10
 					}
 					random_list = {
 						75 = {
@@ -246,10 +153,10 @@ CRW_raids_category = {
 				}
 				20 = {
 					modifier = {
-						add = CRW_state_raid_entropy@FROM?0
+						add = CRW_raid_entropy@FROM?0
 					}
 					add_to_variable = {
-						CRW_state_raid_entropy@FROM = 25
+						CRW_raid_entropy@FROM = 25
 					}
 					add_equipment_to_stockpile = {
 						type = infantry_equipment
@@ -276,7 +183,8 @@ CRW_raids_category = {
 		days_mission_timeout = 180	
 		selectable_mission = no
 		timeout_effect = {
-			
+			kill_country_leader = yes
+			#will become CRW_Anarchy (the only free_people leader left)
 		}
 	}
 }
