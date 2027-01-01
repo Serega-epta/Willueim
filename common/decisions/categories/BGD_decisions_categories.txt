@@ -8,3 +8,15 @@ BGD_We_are_the_Motherland_decisions = {
 	#visible_when_empty = no  
 	priority = { base = 5 }
 }
+
+BGD_kvr_decisions_category = {
+	icon = generic_economy
+	priority = 80
+	allowed = {
+		original_tag = BGD
+	}
+	visible = {
+		has_completed_focus = BGD_kvr_commission
+	}
+}
+

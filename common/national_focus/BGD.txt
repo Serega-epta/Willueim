@@ -283,7 +283,7 @@ focus_tree = {
 	focus = {
 		id = BGD_Vultures
 		icon = GFX_BGD_Vultures
-		cost = 10.0
+		cost = 20.0
 		x = 8
 		y = 8
 		ai_will_do = {
@@ -370,4 +370,209 @@ focus_tree = {
 		}
 	}
 	
+	shared_focus = BGD_kvr_commission
+}
+
+shared_focus = {
+	id = BGD_kvr_commission
+	icon = GFX_focus_generic_industry_1
+	x = 10
+	y = 0
+	cost = 10
+
+	allow_branch = {
+		has_completed_focus = BGD_We_are_the_Motherland
+	}
+
+	available = {
+		has_completed_focus = BGD_We_are_the_Motherland
+	}
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	completion_reward = {
+		set_country_flag = BGD_kvr_unlocked
+		custom_effect_tooltip = BGD_kvr_commission_tt
+	}
+}
+
+shared_focus = {
+	id = BGD_kvr_first_steps
+	icon = GFX_focus_generic_construction
+	prerequisite = { focus = BGD_kvr_commission }
+	relative_position_id = BGD_kvr_commission
+	x = 0
+	y = 1
+	cost = 10
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = BGD_initial_analysis_done_tt
+			has_country_flag = BGD_initial_analysis_done
+		}
+	}
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	completion_reward = {
+		add_ideas = BGD_economic_recovery_1
+		set_country_flag = BGD_crit_infra_unlocked
+		custom_effect_tooltip = BGD_kvr_first_steps_tt
+	}
+}
+
+shared_focus = {
+	id = BGD_kvr_gosenergoplan
+	icon = GFX_focus_generic_electrification
+	prerequisite = { focus = BGD_kvr_first_steps }
+	relative_position_id = BGD_kvr_first_steps
+	x = 0
+	y = 1
+	cost = 10
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = BGD_crit_infra_done_tt
+			has_country_flag = BGD_crit_infra_done
+		}
+	}
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BGD_economic_recovery_2
+			add_idea = BGD_economic_recovery_3
+		}
+		set_country_flag = BGD_power_grid_unlocked
+		custom_effect_tooltip = BGD_kvr_gosenergoplan_tt
+	}
+}
+
+shared_focus = {
+	id = BGD_kvr_flame_and_steel
+	icon = GFX_focus_generic_steel
+	prerequisite = { focus = BGD_kvr_gosenergoplan }
+	relative_position_id = BGD_kvr_gosenergoplan
+	x = 0
+	y = 1
+	cost = 10
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = BGD_power_grid_done_tt
+			has_country_flag = BGD_power_grid_done
+		}
+	}
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BGD_economic_recovery_3
+			add_idea = BGD_economic_recovery_4
+		}
+		set_country_flag = BGD_five_year_plan_unlocked
+		custom_effect_tooltip = BGD_kvr_flame_and_steel_tt
+
+		# 5 рандомных стейтов: +1 слот и +1 фабрика
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+
+		# 5 рандомных стейтов: +1 слот и +1 военный завод
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = BGD_kvr_civilian_focus
+	icon = GFX_focus_generic_industry_2
+	prerequisite = { focus = BGD_kvr_flame_and_steel }
+	mutually_exclusive = { focus = BGD_kvr_military_subsidies }
+	relative_position_id = BGD_kvr_flame_and_steel
+	x = -1
+	y = 1
+	cost = 5
+
+	ai_will_do = {
+		factor = 50
+	}
+
+	completion_reward = {
+		add_ideas = BGD_bread_and_peace
+	}
+}
+
+shared_focus = {
+	id = BGD_kvr_military_subsidies
+	icon = GFX_focus_generic_tank_production
+	prerequisite = { focus = BGD_kvr_flame_and_steel }
+	mutually_exclusive = { focus = BGD_kvr_civilian_focus }
+	relative_position_id = BGD_kvr_flame_and_steel
+	x = 1
+	y = 1
+	cost = 5
+
+	ai_will_do = {
+		factor = 50
+	}
+
+	completion_reward = {
+		add_ideas = BGD_ultramilitarized_economy
+	}
 }

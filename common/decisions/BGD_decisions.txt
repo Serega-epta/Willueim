@@ -17,3 +17,393 @@ BGD_We_are_the_Motherland_decisions = {
 		}
 	}
 }
+
+BGD_kvr_decisions_category = {
+
+	# 1. Провести первоначальный анализ экономических данных
+	BGD_kvr_initial_analysis = {
+		icon = generic_research
+		available = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		visible = {
+			has_country_flag = BGD_kvr_unlocked
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		remove_effect = {
+			set_country_flag = BGD_initial_analysis_done
+			custom_effect_tooltip = BGD_initial_analysis_done_tt
+		}
+	}
+
+	# 2. Восстановление критической инфраструктуры
+	BGD_kvr_restore_critical_infra = {
+		icon = generic_construction
+		available = {
+			has_completed_focus = BGD_kvr_first_steps
+		}
+		visible = {
+			has_country_flag = BGD_crit_infra_unlocked
+		}
+		cost = 100
+		days_remove = 120
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		remove_effect = {
+			every_owned_state = {
+				limit = {
+					infrastructure < 2
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = BGD_economic_recovery_1
+				add_idea = BGD_economic_recovery_2
+			}
+			set_country_flag = BGD_crit_infra_done
+			custom_effect_tooltip = BGD_crit_infra_done_tt
+		}
+	}
+
+	# 3. Воссоздание системы энергоснабжения
+	BGD_kvr_restore_power_grid = {
+		icon = generic_electricity
+		available = {
+			has_completed_focus = BGD_kvr_gosenergoplan
+		}
+		visible = {
+			has_country_flag = BGD_power_grid_unlocked
+		}
+		cost = 150
+		days_remove = 60
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		remove_effect = {
+			capital_scope = {
+				add_resource = {
+					type = steel # Замени на coal, если в моде добавлен свой ресурс угля
+					amount = 120
+				}
+			}
+			set_country_flag = BGD_power_grid_done
+			custom_effect_tooltip = BGD_power_grid_done_tt
+		}
+	}
+
+	# 4. Пятилетний план за год!
+	BGD_kvr_five_year_plan = {
+		icon = generic_industry
+		available = {
+			has_completed_focus = BGD_kvr_flame_and_steel
+		}
+		visible = {
+			has_country_flag = BGD_five_year_plan_unlocked
+		}
+		cost = 300
+		days_remove = 365
+		fire_only_once = yes
+
+		modifier = {
+			industrial_capacity_factory = -0.50
+			production_factory_efficiency_gain_factor = -0.20
+			consumer_goods_factor = 0.50
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+
+		remove_effect = {
+			remove_ideas = BGD_economic_recovery_4
+			# Добавляем 30 фабрик и 30 заводов порциями в контролируемые регионы
+			every_owned_state = {
+				limit = { is_controlled_by = ROOT }
+				random_select_amount = 10
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	# 5. Реконструкция шахт Донбасса (847, 227, 866)
+	BGD_kvr_donbass_mines = {
+		icon = generic_operation
+		available = {
+			controls_state = 847
+			controls_state = 227
+			controls_state = 866
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 100
+		days_remove = 70
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			847 = { add_resource = { type = coal amount = 50 } }
+			227 = { add_resource = { type = coal amount = 50 } }
+			866 = { add_resource = { type = coal amount = 50 } }
+		}
+	}
+
+	# 6. Реконструкция Киева (202)
+	BGD_kvr_rebuild_kiev = {
+		icon = generic_construction
+		available = {
+			controls_state = 202
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 200
+		days_remove = 140
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			202 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = { type = infrastructure level = 5 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+			}
+		}
+	}
+
+	# 7. Временно понизить налоги
+	BGD_kvr_lower_taxes = {
+		icon = generic_political_discourse
+		available = {
+			NOT = { has_idea = BGD_raise_taxes_idea }
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 60
+
+		modifier = {
+			consumer_goods_factor = -0.05
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+	}
+
+	# 8. Временно повысить налоги
+	BGD_kvr_raise_taxes = {
+		icon = generic_political_discourse
+		available = {
+			NOT = { has_idea = BGD_lower_taxes_idea }
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 0
+		days_remove = 60
+		days_re_enable = 60
+
+		complete_effect = {
+			add_political_power = 50
+		}
+
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+	}
+
+	# 9. Проект восстановления Москвы (219)
+	BGD_kvr_rebuild_moscow = {
+		icon = generic_construction
+		available = {
+			controls_state = 219
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 300
+		days_remove = 140
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 30
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		remove_effect = {
+			219 = {
+				add_extra_state_shared_building_slots = 15
+				add_building_construction = { type = infrastructure level = 5 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+			}
+		}
+	}
+
+	# 10. Проект "Щит" (граница с Европейской пустошью GER)
+	BGD_kvr_project_shield = {
+		icon = generic_fortification
+		available = {
+			is_neighbor_of = GER
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+			country_exists = GER
+		}
+		cost = 200
+		days_remove = 140
+		fire_only_once = yes
+
+		modifier = {
+			civilian_factory_use = 20
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						is_owned_by = GER
+					}
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+		}
+	}
+
+	# 11. Исследования в области промышленного развития
+	BGD_kvr_industrial_research = {
+		icon = generic_research
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 50
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		remove_effect = {
+			add_tech_bonus = {
+				name = BGD_kvr_industrial_research
+				bonus = 0.25
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	# 12. Исследования в области микроэлектронного развития
+	BGD_kvr_electronics_research = {
+		icon = generic_research
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 50
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		remove_effect = {
+			add_tech_bonus = {
+				name = BGD_kvr_electronics_research
+				bonus = 0.25
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	# 13. Постройка Киевского политехнического института (202)
+	BGD_kvr_kiev_polytechnic = {
+		icon = generic_research
+		available = {
+			controls_state = 202
+		}
+		visible = {
+			has_completed_focus = BGD_kvr_commission
+		}
+		cost = 100
+		days_remove = 70
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		remove_effect = {
+			add_research_slot = 1
+		}
+	}
+}

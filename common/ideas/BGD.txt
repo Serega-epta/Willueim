@@ -47,5 +47,83 @@ ideas = {
 				mobilization_speed = 0.1
 			}
 		}
+		BGD_economic_recovery_1 = {
+			picture = GFX_idea_generic_economic_crisis
+			modifier = {
+				consumer_goods_factor = 0.30
+				stability_factor = -0.20
+				war_support_factor = -0.20
+			}
+		}
+
+		BGD_economic_recovery_2 = {
+			picture = GFX_idea_generic_economic_crisis
+			modifier = {
+				consumer_goods_factor = 0.25
+				stability_factor = -0.15
+				war_support_factor = -0.15
+			}
+		}
+
+		BGD_economic_recovery_3 = {
+			picture = GFX_idea_generic_production_bonus
+			modifier = {
+				consumer_goods_factor = 0.20
+				stability_factor = -0.10
+				war_support_factor = -0.10
+			}
+		}
+
+		BGD_economic_recovery_4 = {
+			picture = GFX_idea_generic_production_bonus
+			modifier = {
+				consumer_goods_factor = 0.10
+				stability_factor = -0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		BGD_bread_and_peace = {
+			picture = GFX_idea_generic_goods_red_bonus
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				monthly_population = 0.50
+				production_speed_industrial_complex_factor = 0.10
+				stability_weekly = 0.01
+			}
+		}
+
+		BGD_ultramilitarized_economy = {
+			picture = GFX_idea_generic_war_preparation
+			modifier = {
+				industrial_capacity_factory = 0.50
+				production_speed_industrial_complex_factor = 0.10
+				war_support_weekly = 0.01
+			}
+		}
+
+		# Временные идеи для решений
+		BGD_five_year_plan_modifier = {
+			picture = GFX_idea_generic_production_bonus
+			modifier = {
+				industrial_capacity_factory = -0.50
+				production_factory_efficiency_gain_factor = -0.20
+				consumer_goods_factor = 0.50
+			}
+		}
+
+		BGD_lower_taxes_idea = {
+			picture = GFX_idea_generic_goods_red_bonus
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		BGD_raise_taxes_idea = {
+			picture = GFX_idea_generic_economic_crisis
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
 	}
 }
