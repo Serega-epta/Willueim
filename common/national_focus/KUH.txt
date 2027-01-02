@@ -2,285 +2,363 @@ focus_tree = {
 	id = KUH_focus
 	country = {
 		factor = 0
-		modifier = {
-			add = 100
-			tag = KUH
-		}
+		modifier = { add = 100 tag = KUH }
 	}
 	default = no
-	focus = {
-		id = KUH_our_way
-		icon = GFX_KUH_Our_way
-		cost = 3.00
-		x = 2
-		y = 0
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_political_power = 70
-		}
-	}
+	continuous_focus_position = { x = 25 y = 735 }
+
 	focus = {
 		id = KUH_explan_to_flock
-		cost = 3.00
 		icon = GFX_KUH_Explain_to_flock
-		x = 2
-		y = 1
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_our_way
-		}
+		x = 3
+		y = 0
+		cost = 5
+		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_war_support = 0.2
+			country_event = KUHstory.1
 		}
 	}
+
+	focus = {
+		id = KUH_enemies
+		icon = GFX_KUH_enemies
+		x = 3
+		y = 1
+		cost = 10
+		prerequisite = { focus = KUH_explan_to_flock }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			country_event = KUHstory.2
+		}
+	}
+
 	focus = {
 		id = KUH_persistent_one
-		cost = 3.00
 		icon = GFX_KUH_Persistent_one
-		x = 0
+		x = 3
 		y = 2
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_explan_to_flock
-		}
+		cost = 10
+		prerequisite = { focus = KUH_enemies }
+		ai_will_do = { base = 10 }
 		completion_reward = {
-			853 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
+			country_event = KUHstory.3
 		}
 	}
+
 	focus = {
-		id = KUH_loyal_one
-		cost = 3.00
-		icon = GFX_KUH_Loyal_one
-		x = 2
-		y = 2
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_explan_to_flock
-		}
+		id = KUH_advance
+		icon = GFX_KUH_advance
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = KUH_persistent_one }
+		ai_will_do = { base = 10 }
 		completion_reward = {
-			853 = {
-				create_unit = {
-					division = "name = \"Punishers\" division_template = \"Punishers\" start_experience_factor = 0.1 start_equipment_factor = 0.2 start_manpower_factor = 0.2"
-					owner = ROOT
-				}
-				create_unit = {
-					division = "name = \"Punishers\" division_template = \"Punishers\" start_experience_factor = 0.1 start_equipment_factor = 0.2 start_manpower_factor = 0.2"
-					owner = ROOT
-				}
-				create_unit = {
-					division = "name = \"Punishers\" division_template = \"Punishers\" start_experience_factor = 0.1 start_equipment_factor = 0.2 start_manpower_factor = 0.2"
-					owner = ROOT
-				}
+			if = {
+				limit = { NOT = { has_idea = limited_recruting } }
+				add_ideas = limited_recruting
 			}
+			else = { custom_effect_tooltip = KUH_law_unchanged_tt }
 		}
 	}
+
 	focus = {
 		id = KUH_strong_one
-		cost = 3.00
 		icon = GFX_KUH_Strong_one
-		x = 4
-		y = 2
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_explan_to_flock
-		}
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = KUH_advance }
+		ai_will_do = { base = 20 }
 		completion_reward = {
-			854 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
+			unlock_decision_tooltip = KUH_muster
 		}
 	}
+
+	focus = {
+		id = KUH_communion
+		icon = GFX_KUH_communion
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = KUH_advance }
+		ai_will_do = { base = 25 }
+		completion_reward = {
+			unlock_decision_tooltip = KUH_initiate
+		}
+	}
+
 	focus = {
 		id = KUH_trample_heretics
-		cost = 3.00
-		icon = GFX_KUH_Trample_heretics
-		x = 2
-		y = 3
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_persistent_one
-			focus = KUH_loyal_one
-			focus = KUH_strong_one
-		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = kuban_crisis_tt
-				NOT = {
-					has_global_flag = kuban_crisis
-				}
-			}
-		}
-		will_lead_to_war_with = FSR
-		will_lead_to_war_with = STW
+		icon = GFX_KUH_grip
+		x = 6
+		y = 4
+		cost = 10
+		prerequisite = { focus = KUH_advance }
+		ai_will_do = { base = 12 }
 		completion_reward = {
-			news_event = super.2
-			set_global_flag = kuban_crisis
-			declare_war_on = {
-				target = FSR
-				type = annex_everything
-			}
-			declare_war_on = {
-				target = STW
-				type = annex_everything
-			}
-			STW = {
-				declare_war_on = {
-					target = FSR
-					type = annex_everything
-				}
-			}
-			hidden_effect = {
-				ODS = {
-					set_country_flag = Kuban_in_fire
-				}
-			}
+			country_event = KUHstory.4
 		}
 	}
+
+	# Phase two appears when the Kuban victory mission is resolved.
+	focus = {
+		id = KUH_victory
+		icon = GFX_KUH_Trample_heretics
+		x = 12
+		y = 0
+		cost = 0
+		allow_branch = { has_country_flag = KUH_phase_two }
+		available = { always = no }
+		ai_will_do = { base = 0 }
+		completion_reward = {}
+	}
+
+	focus = {
+		id = KUH_influence
+		icon = GFX_KUH_influence
+		x = 9
+		y = 1
+		cost = 10
+		prerequisite = { focus = KUH_victory }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_state_core = 850
+			add_state_core = 848
+			add_state_core = 846
+			add_state_core = 849
+			add_state_core = 218
+		}
+	}
+
 	focus = {
 		id = KUH_new_parish
-		cost = 3.00
 		icon = GFX_KUH_New_parish
-		x = 8
-		y = 0
-		ai_will_do = {
-			factor = 10
-		}
-		available = {
-			has_war = no
-			NOT = {
-				country_exists = STW
-				country_exists = FSR
+		x = 9
+		y = 2
+		cost = 10
+		prerequisite = { focus = KUH_influence }
+		available = { controls_state = 218 }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_political_power = 50
+			218 = {
+				# Up to three levels, within cubik's state_max = 5.
+				if = {
+					limit = { infrastructure < 3 }
+					add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				}
+				else_if = {
+					limit = { infrastructure < 4 }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+				else_if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
 			}
 		}
+	}
+
+	focus = {
+		id = KUH_anomalies
+		icon = GFX_KUH_anomalies
+		x = 9
+		y = 3
+		cost = 10
+		prerequisite = { focus = KUH_new_parish }
+		ai_will_do = { base = 10 }
 		completion_reward = {
-			add_manpower = 3000
+			country_event = KUHstory.5
 		}
 	}
+
+	focus = {
+		id = KUH_liquidators
+		icon = GFX_KUH_liquidators
+		x = 9
+		y = 4
+		cost = 10
+		prerequisite = { focus = KUH_anomalies }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			country_event = KUHstory.6
+		}
+	}
+
+	focus = {
+		id = KUH_personality
+		icon = GFX_KUH_personality
+		x = 12
+		y = 1
+		cost = 0
+		prerequisite = { focus = KUH_victory }
+		mutually_exclusive = { focus = KUH_revive_cults }
+		available = { always = no }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			set_popularities = { sacraments = 100 }
+		}
+	}
+
+	focus = {
+		id = KUH_new_face
+		icon = GFX_KUH_new_face
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = KUH_personality }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = KUB
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = GAT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = LUG
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = DOM
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = AZB
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = CRW
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = FUD
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = HAN
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = BRI
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = AZB
+			}
+		}
+	}
+
+	focus = {
+		id = KUH_revive_cults
+		icon = GFX_KUH_Revive_cults
+		x = 15
+		y = 1
+		cost = 0
+		prerequisite = { focus = KUH_victory }
+		mutually_exclusive = { focus = KUH_personality }
+		available = { always = no }
+		ai_will_do = { base = 0 }
+		completion_reward = {
+			set_party_name = {
+				ideology = sacraments
+				name = KUH_porfiriy_loyalists
+				long_name = KUH_porfiriy_loyalists
+			}
+			set_popularities = { chthonism = 90 sacraments = 10 }
+			set_politics = { ruling_party = chthonism elections_allowed = no }
+			promote_character = KUH_cult_of_voices
+			if = {
+				limit = { has_character = KUH_father_porfiriy }
+				retire_character = KUH_father_porfiriy
+			}
+		}
+	}
+
+	focus = {
+		id = KUH_artifacts
+		icon = GFX_KUH_artifacts
+		x = 15
+		y = 2
+		cost = 10
+		prerequisite = { focus = KUH_revive_cults }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			every_owned_state = { add_manpower = -5000 }
+			set_popularities = { chthonism = 100 }
+		}
+	}
+
+	focus = {
+		id = KUH_bliss
+		icon = GFX_KUH_bliss
+		x = 15
+		y = 3
+		cost = 10
+		prerequisite = { focus = KUH_artifacts }
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			custom_effect_tooltip = KUH_shared_tt
+			hidden_effect = {
+				set_country_flag = ROH_villuim_shared_unlocked
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+
 	focus = {
 		id = KUH_death_to_atheists
-		cost = 3.00
 		icon = GFX_KUH_death_to_atheists
-		x = 6
+		x = 18
 		y = 1
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_new_parish
-		}
+		cost = 3
+		prerequisite = { focus = KUH_victory }
+		ai_will_do = { base = 11 }
 		completion_reward = {
 			add_ideas = KUH_death_to_atheists_idea
 			unlock_decision_category_tooltip = expansion_category
 			set_country_flag = end_of_phase_two
 		}
 	}
-	focus = {
-		id = KUH_revive_cults
-		cost = 3.00
-		icon = GFX_KUH_Revive_cults
-		x = 8
-		y = 1
-		ai_will_do = {
-			factor = 10
-		}
-		prerequisite = {
-			focus = KUH_new_parish
-		}
-		completion_reward = {
-			puppet = {
-				target = ECD
-				end_wars = no
-			}
-			ECD = {
-				set_politics = {
-					ruling_party = sacraments
-					elections_allowed = no
-				}
-				set_cosmetic_tag = ECD_Krasnodar_cult
-				hidden_effect = {
-					set_popularities = {
-						sacraments = 100
-					}
+
+	shared_focus = KUH_united_ring
+}
+
+# Adapt the existing United Ring to the first shared Villuim slot.
+shared_focus = {
+	id = KUH_united_ring
+	icon = GFX_KUH_United_ring
+	x = 15
+	y = 4
+	cost = 3
+	prerequisite = { focus = KUH_bliss }
+	allow_branch = { has_country_flag = ROH_villuim_shared_unlocked }
+	ai_will_do = { base = 10 }
+	completion_reward = {
+		if = {
+			limit = {
+				OR = {
+					controls_state = 234
+					ECD = { is_subject_of = ROOT controls_state = 234 }
 				}
 			}
+			234 = { KUH_ring_industry = yes }
 		}
-	}
-	focus = {
-		id = KUH_united_ring
-		cost = 3.00
-		icon = GFX_KUH_United_ring
-		x = 10
-		y = 1
-		ai_will_do = {
-			factor = 10
+		else = { capital_scope = { KUH_ring_industry = yes } }
+		850 = {
+			if = {
+				limit = { is_controlled_by = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
-		prerequisite = {
-			focus = KUH_new_parish
-		}
-		available = {
-			has_completed_focus = KUH_revive_cults
-		}
-		completion_reward = {
-			234 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			234 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
-			234 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			850 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			218 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
+		218 = {
+			if = {
+				limit = { is_controlled_by = ROOT infrastructure < 5 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
 	}

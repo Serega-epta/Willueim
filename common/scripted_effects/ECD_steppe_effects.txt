@@ -1,0 +1,165 @@
+# The old cubik trio used to fire super.2 directly. All three now share this clock.
+ECD_steppe_day = {
+	if = {
+		limit = { NOT = { has_global_flag = kuban_crisis } }
+		add_to_variable = { global.ECD_steppe_days = 1 }
+		if = {
+			limit = { check_variable = { global.ECD_steppe_days > 2 } }
+			set_variable = { global.ECD_steppe_days = 0 }
+			add_to_variable = { global.ECD_tension = 1 }
+			if = {
+				limit = { country_exists = KUH KUH = { KUH_phase_one_complete = yes } }
+				add_to_variable = { global.ECD_tension = 1 }
+			}
+			if = {
+				limit = { country_exists = STW STW = { has_completed_focus = STW_become_people } }
+				add_to_variable = { global.ECD_tension = 1 }
+			}
+			if = {
+				limit = { check_variable = { global.ECD_tension > 99 } }
+				ECD_begin_crisis = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_flag = ECD_steppe_ended }
+			ECD_region_fighting = no
+		}
+		set_global_flag = ECD_steppe_ended
+	}
+}
+
+# Call in the aggressor's scope. Skip countries already at war or on the same side.
+ECD_steppe_attack = {
+	if = {
+		limit = {
+			country_exists = $ENEMY$
+			NOT = { has_war_with = $ENEMY$ }
+			NOT = { is_in_faction_with = $ENEMY$ }
+			NOT = { is_subject_of = $ENEMY$ }
+			NOT = { has_subject = $ENEMY$ }
+		}
+		declare_war_on = { target = $ENEMY$ type = annex_everything }
+	}
+}
+
+ECD_join_porfiriy = {
+	if = {
+		limit = {
+			country_exists = ECD
+			country_exists = KUH
+			KUH = { is_subject = no NOT = { has_war_with = ECD } }
+			ECD = { is_subject = no has_government = sacraments }
+		}
+		KUH = { puppet = { target = ECD end_wars = no } }
+		ECD = {
+			set_country_flag = ECD_converted_by_KUH
+			set_politics = { ruling_party = sacraments elections_allowed = no }
+			if = {
+				limit = { KUH = { has_war_with = FSR } NOT = { has_war_with = FSR } }
+				add_to_war = { targeted_alliance = KUH enemy = FSR }
+			}
+			if = {
+				limit = { KUH = { has_war_with = STW } NOT = { has_war_with = STW } }
+				add_to_war = { targeted_alliance = KUH enemy = STW }
+			}
+			if = {
+				limit = { KUH = { has_war_with = ODS } NOT = { has_war_with = ODS } }
+				add_to_war = { targeted_alliance = KUH enemy = ODS }
+			}
+		}
+	}
+}
+
+ECD_announce_crisis = {
+	if = {
+		limit = { has_border_war_between = { attacker = 854 defender = 850 } }
+		cancel_border_war = { attacker = 854 defender = 850 dont_fire_events = yes }
+	}
+	set_variable = { global.ECD_tension = 100 }
+	set_global_flag = kuban_crisis
+	news_event = super.2
+	if = {
+		limit = { country_exists = ODS }
+		ODS = { set_country_flag = Kuban_in_fire }
+	}
+}
+
+ECD_begin_crisis = {
+	if = {
+		limit = { NOT = { has_global_flag = kuban_crisis } }
+		ECD_announce_crisis = yes
+		if = {
+			limit = { country_exists = FSR }
+			FSR = {
+				ECD_steppe_attack = { ENEMY = STW }
+				ECD_steppe_attack = { ENEMY = KUH }
+			}
+		}
+		if = {
+			limit = { country_exists = STW }
+			STW = { ECD_steppe_attack = { ENEMY = KUH } }
+		}
+		ECD_join_porfiriy = yes
+	}
+}
+
+# All participating countries see the countdown. Only the first timeout acts.
+ECD_admiralty_intervenes = {
+	if = {
+		limit = {
+			country_exists = ODS
+			NOT = { has_global_flag = ECD_admiralty_acted }
+			NOT = { has_global_flag = ECD_steppe_ended }
+			OR = { NOT = { has_global_flag = kuban_crisis } ECD_region_fighting = yes }
+		}
+		set_global_flag = ECD_admiralty_acted
+		if = {
+			limit = { NOT = { has_global_flag = kuban_crisis } }
+			ECD_announce_crisis = yes
+		}
+		ODS = {
+			ECD_steppe_attack = { ENEMY = FSR }
+			ECD_steppe_attack = { ENEMY = STW }
+			ECD_steppe_attack = { ENEMY = KUH }
+		}
+		ECD_join_porfiriy = yes
+		if = {
+			limit = {
+				country_exists = ECD
+				ECD = { is_subject_of = KUH NOT = { has_war_with = ODS } }
+				KUH = { has_war_with = ODS }
+			}
+			ECD = { add_to_war = { targeted_alliance = KUH enemy = ODS } }
+		}
+	}
+}
+
+# ECD has all three capitals, no faction, no overlord and no remaining war.
+ECD_settle_steppe = {
+	set_country_flag = ECD_steppe_settled
+	set_global_flag = ECD_steppe_ended
+	if = {
+		limit = {
+			OR = { has_government = sacraments has_country_flag = ECD_converted_by_KUH }
+		}
+		release = KUH
+		KUH = {
+			if = {
+				limit = { NOT = { has_character = KUH_father_porfiriy } }
+				recruit_character = KUH_father_porfiriy
+			}
+			set_politics = { ruling_party = sacraments elections_allowed = no }
+			promote_character = KUH_father_porfiriy
+		}
+		country_event = ECDsteppe.2
+	}
+	else = {
+		release = FSR
+		233 = { if = { limit = { is_owned_by = ECD } transfer_state_to = FSR } }
+		853 = { if = { limit = { is_owned_by = ECD } transfer_state_to = FSR } }
+		854 = { if = { limit = { is_owned_by = ECD } transfer_state_to = FSR } }
+		country_event = ECDsteppe.3
+	}
+}

@@ -1,0 +1,35 @@
+# Country scope
+KUH_phase_one_complete = {
+	has_completed_focus = KUH_strong_one
+	has_completed_focus = KUH_communion
+	has_completed_focus = KUH_trample_heretics
+}
+
+KUH_won_kuban = {
+	tag = KUH
+	has_global_flag = kuban_crisis
+	is_subject = no
+	owns_state = 218
+	controls_state = 218
+	owns_state = 850
+	controls_state = 850
+	controls_state = 854
+	NOT = { has_war_with = FSR }
+	NOT = { has_war_with = STW }
+	NOT = { has_war_with = ECD }
+	OR = {
+		NOT = { has_global_flag = ECD_admiralty_acted }
+		NOT = { has_war_with = ODS }
+	}
+}
+
+KUH_can_muster = {
+	controls_province = 11696
+	has_template = "Punishers"
+}
+
+# Division scope. KUH's single locked template is six line battalions and a standard.
+KUH_is_punisher = {
+	division_has_majority_template = infantry
+	division_has_battalion_in_template = standard_bearer
+}

@@ -1,0 +1,16 @@
+ECD_steppe_crisis = {
+	icon = GFX_decision_category_military_operation
+	picture = GFX_desicion_kuban_in_fire
+	priority = 98
+	visible_when_empty = yes
+	allowed = {
+		OR = {
+			original_tag = ECD
+			original_tag = KUH
+			original_tag = FSR
+			original_tag = STW
+			original_tag = AZB
+		}
+	}
+	visible = { NOT = { has_global_flag = ECD_steppe_ended } }
+}

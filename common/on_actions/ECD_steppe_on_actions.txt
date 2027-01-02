@@ -1,0 +1,44 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			ECD = {
+				set_variable = { global.ECD_steppe_days = 0 }
+				set_variable = { global.ECD_tension = 0 }
+				set_variable = { global.ECD_conversion = 0 }
+			}
+		}
+	}
+
+	# Use one live tag as the clock, even after an annexation.
+	on_daily_ECD = {
+		effect = {
+			ECD_steppe_day = yes
+			if = { limit = { ECD_won_alone = yes } ECD_settle_steppe = yes }
+		}
+	}
+	on_daily_FSR = {
+		effect = {
+			if = { limit = { NOT = { country_exists = ECD } } ECD_steppe_day = yes }
+		}
+	}
+	on_daily_KUH = {
+		effect = {
+			if = {
+				limit = { NOT = { country_exists = ECD } NOT = { country_exists = FSR } }
+				ECD_steppe_day = yes
+			}
+		}
+	}
+	on_daily_STW = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { country_exists = ECD }
+					NOT = { country_exists = FSR }
+					NOT = { country_exists = KUH }
+				}
+				ECD_steppe_day = yes
+			}
+		}
+	}
+}

@@ -1,20 +1,18 @@
 division_template = {
 	name = "Punishers"
-
 	division_names_group = PUNISHER_INF_01
-
+	is_locked = yes
+	force_allow_recruiting = no
 	regiments = {
 		infantry = { x = 0 y = 0 }
-		infantry = { x = 1 y = 0 }
 		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
-	 	infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 2 }
-	 	infantry = { x = 0 y = 3 }
 	}
 	support = {
 		standard_bearer = { x = 0 y = 0 }
-		stvol_art_sup = { x = 0 y = 1 }
 	}
 	priority = 1
 }
@@ -52,20 +50,15 @@ units = {
 		start_equipment_factor = 0.5
 		start_manpower_factor = 1.0
 	}
-	division = {
-		name = "Blazhennoye voinstvo"
-		location = 9691
-		division_template = "Punishers"
-		start_experience_factor = 0.1
-		start_equipment_factor = 0.5
-		start_manpower_factor = 1.0
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_0 creator = KUH }
+		requested_factories = 1
 	}
-	division = {
-		name = "Blazhennoye voinstvo"
-		location = 11633
-		division_template = "Punishers"
-		start_experience_factor = 0.1
-		start_equipment_factor = 0.5
-		start_manpower_factor = 1.0
+	add_equipment_production = {
+		equipment = { type = pre_war_artillery_equipment creator = KUH }
+		requested_factories = 1
 	}
 }

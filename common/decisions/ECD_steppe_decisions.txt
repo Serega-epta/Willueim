@@ -1,0 +1,129 @@
+ECD_steppe_crisis = {
+	ECD_steppe_admiralty = {
+		icon = GFX_decision_generic_military
+		activation = {
+			country_exists = ODS
+			NOT = { has_global_flag = ECD_admiralty_acted }
+			NOT = { has_global_flag = ECD_steppe_ended }
+		}
+		available = { always = no }
+		selectable_mission = no
+		fire_only_once = yes
+		days_mission_timeout = 500
+		cancel_trigger = {
+			OR = {
+				NOT = { country_exists = ODS }
+				has_global_flag = ECD_steppe_ended
+				has_global_flag = ECD_admiralty_acted
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = ECD_admiralty_tt
+			hidden_effect = { ECD_admiralty_intervenes = yes }
+		}
+	}
+
+	ECD_steppe_suppress_bosses = {
+		icon = GFX_decision_diplo_kuban
+		allowed = { original_tag = KUH }
+		visible = {
+			NOT = { has_global_flag = kuban_crisis }
+			country_exists = ECD
+			ECD = { is_subject = no NOT = { has_government = sacraments } }
+			check_variable = { global.ECD_conversion < 3 }
+		}
+		available = { NOT = { has_war_with = ECD } is_subject = no }
+		cost = 100
+		days_remove = 30
+		cancel_if_not_visible = yes
+		cancel_trigger = {
+			OR = {
+				has_war_with = ECD
+				is_subject = yes
+				has_global_flag = kuban_crisis
+				NOT = { country_exists = ECD }
+				ECD = { OR = { is_subject = yes has_government = sacraments } }
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = ECD_conversion_tt
+			hidden_effect = {
+				add_to_variable = { global.ECD_conversion = 1 }
+				if = {
+					limit = { check_variable = { global.ECD_conversion = 3 } }
+					ECD = {
+						set_country_flag = ECD_converted_by_KUH
+						set_politics = { ruling_party = sacraments elections_allowed = no }
+						set_cosmetic_tag = ECD_Krasnodar_cult
+						country_event = ECDsteppe.1
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	ECD_steppe_force_crisis = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = FSR }
+		visible = {
+			has_completed_focus = FSR_protect_your_home
+			NOT = { has_global_flag = kuban_crisis }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ECD_start_crisis_tt
+			hidden_effect = { ECD_begin_crisis = yes }
+		}
+		ai_will_do = { base = 0.1 }
+	}
+
+	KUH_border_clash = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = KUH }
+		visible = {
+			NOT = { has_global_flag = kuban_crisis }
+			country_exists = STW
+		}
+		available = {
+			is_subject = no
+			has_war = no
+			has_border_war = no
+			owns_state = 854
+			controls_province = 9726
+			num_divisions > 0
+			NOT = { is_in_faction_with = STW }
+			STW = {
+				has_war = no
+				is_subject = no
+				has_border_war = no
+				owns_state = 850
+				controls_province = 6781
+				num_divisions > 0
+			}
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			custom_effect_tooltip = KUH_clash_tt
+			hidden_effect = {
+				start_border_war = {
+					change_state_after_war = no
+					attacker = {
+						state = 854
+						num_provinces = 1
+						on_win = KUHborder.1
+						on_lose = KUHborder.2
+						on_cancel = KUHborder.3
+					}
+					defender = {
+						state = 850
+						num_provinces = 1
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+}

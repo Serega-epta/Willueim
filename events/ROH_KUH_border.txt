@@ -1,0 +1,45 @@
+add_namespace = KUHborder
+
+country_event = {
+	id = KUHborder.1
+	title = KUHborder.1.t
+	desc = KUHborder.1.d
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = kuban_crisis } }
+			add_to_variable = { global.ECD_tension = 20 }
+			if = {
+				limit = { check_variable = { global.ECD_tension > 99 } }
+				ECD_begin_crisis = yes
+			}
+		} 
+	}
+	option = { name = KUHborder.1.a }
+}
+
+country_event = {
+	id = KUHborder.2
+	title = KUHborder.2.t
+	desc = KUHborder.2.d
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = kuban_crisis } }
+			add_to_variable = { global.ECD_tension = 5 }
+			if = {
+				limit = { check_variable = { global.ECD_tension > 99 } }
+				ECD_begin_crisis = yes
+			}
+		} 
+	}
+	option = { name = KUHborder.2.a }
+}
+
+country_event = {
+	id = KUHborder.3
+	title = KUHborder.3.t
+	desc = KUHborder.3.d
+	is_triggered_only = yes
+	option = { name = KUHborder.3.a }
+}

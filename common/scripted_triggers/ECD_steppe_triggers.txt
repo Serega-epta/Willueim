@@ -1,0 +1,22 @@
+ECD_won_alone = {
+	tag = ECD
+	has_global_flag = kuban_crisis
+	NOT = { has_country_flag = ECD_steppe_settled }
+	is_subject = no
+	is_in_faction = no
+	has_war = no
+	NOT = { country_exists = FSR }
+	NOT = { country_exists = STW }
+	NOT = { country_exists = KUH }
+	owns_state = 218
+	owns_state = 850
+	owns_state = 854
+}
+
+ECD_region_fighting = {
+	OR = {
+		FSR = { OR = { has_war_with = KUH has_war_with = STW has_war_with = ECD } }
+		KUH = { OR = { has_war_with = STW has_war_with = ECD } }
+		STW = { has_war_with = ECD }
+	}
+}

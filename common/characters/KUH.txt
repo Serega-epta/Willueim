@@ -12,4 +12,31 @@ characters = {
 			desc = KUH_father_porfiriy_desc
 		}
 	}
+	KUH_cult_of_voices = {
+		name = KUH_cult_of_voices
+		portraits = {
+			civilian = { large = "GFX_portrait_KUH_cult_of_voices" }
+		}
+		country_leader = {
+			ideology = chthonism_subideology
+			desc = KUH_cult_of_voices_desc
+			expire = "2063.1.1.1"
+			id = -1
+		}
+	}
+	KUH_ivan_liskov = {
+		name = KUH_ivan_liskov
+		portraits = {
+			army = { large = "GFX_portrait_KUH_ivan_liskov" }
+		}
+		corps_commander = {
+			skill = 1
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+			desc = KUH_ivan_liskov_desc
+		}
+	}
 }

@@ -1,0 +1,104 @@
+add_namespace = KUHstory
+
+country_event = {
+	id = KUHstory.1
+	title = KUHstory.1.t
+	desc = KUHstory.1.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = KUHstory.1.a }
+}
+
+country_event = {
+	id = KUHstory.2
+	title = KUHstory.2.t
+	desc = KUHstory.2.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUHstory.2.a
+		add_ideas = KUH_no_pasaran
+		custom_effect_tooltip = KUH_pasaran_tt
+	}
+}
+
+country_event = {
+	id = KUHstory.3
+	title = KUHstory.3.t
+	desc = KUHstory.3.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = KUHstory.3.a }
+}
+
+country_event = {
+	id = KUHstory.4
+	title = KUHstory.4.t
+	desc = KUHstory.4.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = KUHstory.4.a }
+}
+
+country_event = {
+	id = KUHstory.5
+	title = KUHstory.5.t
+	desc = KUHstory.5.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUHstory.5.a
+		custom_effect_tooltip = KUH_anomalies_tt
+		hidden_effect = { KUH_anomaly_detachment = yes }
+	}
+}
+
+country_event = {
+	id = KUHstory.6
+	title = KUHstory.6.t
+	desc = KUHstory.6.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { add_manpower = -500 }
+	option = {
+		name = KUHstory.6.a
+		ai_chance = { base = 50 }
+		country_event = KUHstory.7
+	}
+	option = {
+		name = KUHstory.6.b
+		ai_chance = { base = 50 }
+		KUH_lose_raiding_party = yes
+		country_event = KUHstory.8
+	}
+}
+
+country_event = {
+	id = KUHstory.7
+	title = KUHstory.7.t
+	desc = KUHstory.7.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUHstory.7.a
+		if = {
+			limit = { NOT = { has_completed_focus = KUH_personality } }
+			complete_national_focus = KUH_revive_cults
+		}
+	}
+}
+
+country_event = {
+	id = KUHstory.8
+	title = KUHstory.8.t
+	desc = KUHstory.8.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = KUHstory.8.a
+		if = {
+			limit = { NOT = { has_completed_focus = KUH_revive_cults } }
+			complete_national_focus = KUH_personality
+		}
+	}
+}

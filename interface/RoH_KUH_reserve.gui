@@ -1,0 +1,35 @@
+guiTypes = {
+	containerWindowType = {
+		name = "KUH_reserve_window"
+		size = { width = 482 height = 72 }
+		position = { x = 0 y = 0 }
+		iconType = {
+			name = "KUH_reserve_icon"
+			position = { x = 6 y = 0 }
+			spriteType = "GFX_idea_KUH_blessed_host"
+			pdx_tooltip = KUH_reserve_help
+		}
+		instantTextboxType = {
+			name = "KUH_reserve_total"
+			position = { x = 80 y = 10 }
+			font = "hoi_20b"
+			text = "KUH_reserve_total"
+			pdx_tooltip = KUH_reserve_help
+			maxWidth = 390
+			maxHeight = 24
+			fixedsize = yes
+			format = left
+		}
+		instantTextboxType = {
+			name = "KUH_reserve_exchange"
+			position = { x = 80 y = 37 }
+			font = "hoi_16mbs"
+			text = "KUH_reserve_exchange"
+			pdx_tooltip = KUH_reserve_help
+			maxWidth = 390
+			maxHeight = 24
+			fixedsize = yes
+			format = left
+		}
+	}
+}

@@ -17,5 +17,50 @@ ideas = {
 				research_speed_factor = 0.1
 			}
 		}
+		KUH_blessed_host = {
+			picture = KUH_blessed_host
+			modifier = { army_attack_factor = 0.10 }
+			on_add = {
+				country_lock_all_division_template = { is_locked = yes desc = KUH_host_lock_tt }
+			}
+			on_remove = {
+				country_lock_all_division_template = no
+			}
+		}
+		KUH_first_shoots = {
+			picture = KUH_first_shoots
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+		KUH_young_growth = { #will be given to KUH enemies
+			picture = KUH_young_growth
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.10
+			}
+			targeted_modifier = {
+				tag = KUH
+				attack_bonus_against = -0.05
+				defense_bonus_against = -0.05
+			}
+		}
+		KUH_strong_bonds = { #will be given to KUH enemies
+			picture = KUH_strong_bonds
+			modifier = {
+				political_power_factor = -0.20
+				stability_factor = -0.15
+			}
+			targeted_modifier = {
+				tag = KUH
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+			}
+		}
+		KUH_no_pasaran = {
+			picture = KUH_no_pasaran
+			modifier = { stability_factor = 0.20 }
+		}
 	}
 }

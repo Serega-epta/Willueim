@@ -41,5 +41,22 @@ ideas = {
 				army_core_attack_factor = 0.10
 			}
 		}
+		#also share with others
+		ECD_mutual_development = {
+			picture = TTS_mutual_cooperation_idea
+			modifier = {
+				research_speed_factor = 0.05
+				production_factory_max_efficiency_factor = 0.10
+				consumer_goods_factor = -0.07
+			}
+		}
+		ECD_kuban_fields = {
+			picture = HER_Exploitation_of_Agriculture
+			modifier = {
+				political_power_factor = 0.20
+				monthly_population = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
 	}
 }

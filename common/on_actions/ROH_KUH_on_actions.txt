@@ -1,0 +1,52 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			KUH = {
+				set_variable = { KUH_reserve = 0 }
+				if = {
+					limit = { has_idea = KUH_blessed_host }
+					country_lock_all_division_template = { is_locked = yes desc = KUH_host_lock_tt }
+				}
+			}
+		}
+	}
+
+	on_weekly_KUH = {
+		effect = {
+			if = {
+				limit = { has_idea = KUH_no_pasaran }
+				capital_scope = { add_manpower = 75 }
+				if = {
+					limit = { country_exists = FSR }
+					FSR = { capital_scope = { add_manpower = 75 } }
+				}
+			}
+		}
+	}
+
+	# An inactive country performs a single flag check. No daily world-wide loop per tag.
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_country_flag = KUH_preached }
+				if = {
+					limit = { NOT = { country_exists = KUH } }
+					KUH_remove_influence = yes
+					clr_country_flag = KUH_preached
+					clear_variable = KUH_sermons_left
+				}
+				else = {
+					if = {
+						limit = { check_variable = { KUH_sermons_left > 0 } }
+						if = {
+							limit = { is_neighbor_of = KUH }
+							KUH_preaching_tick = yes
+						}
+						else = { set_variable = { KUH_sermons_left = 0 } }
+					}
+					KUH_refresh_influence = yes
+				}
+			}
+		}
+	}
+}

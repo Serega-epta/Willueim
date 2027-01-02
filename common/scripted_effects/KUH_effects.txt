@@ -1,0 +1,112 @@
+# Country scope
+KUH_offer_wargoal = {
+	if = {
+		limit = {
+			country_exists = $TARGET$
+			NOT = { has_war_with = $TARGET$ }
+			NOT = { has_wargoal_against = $TARGET$ }
+			NOT = { has_subject = $TARGET$ }
+			NOT = { is_subject_of = $TARGET$ }
+			NOT = { is_in_faction_with = $TARGET$ }
+		}
+		create_wargoal = { type = annex_everything target = $TARGET$ }
+	}
+}
+
+# State scope
+KUH_ring_industry = {
+	add_extra_state_shared_building_slots = 4
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	if = {
+		limit = { infrastructure < 5 }
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+
+# Country scope. The 30-day decision already charged the dedicated reserve.
+KUH_raise_punishers = {
+	854 = {
+		create_unit = {
+			division = "division_template = \"Punishers\" start_experience_factor = 0 start_manpower_factor = 1 start_equipment_factor = 0.01"
+			owner = KUH
+			prioritize_location = 11696
+		}
+	}
+}
+
+KUH_anomaly_detachment = {
+	if = {
+		limit = { controls_province = 11696 }
+		854 = {
+			create_unit = {
+				division = "division_template = \"Punishers\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1"
+				owner = KUH
+				prioritize_location = 11696
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"Punishers\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1"
+				owner = KUH
+			}
+		}
+	}
+}
+
+KUH_lose_raiding_party = {
+	if = {
+		limit = { any_country_division = { KUH_is_punisher = yes } }
+		custom_effect_tooltip = KUH_lose_punishers_tt
+		hidden_effect = {
+			random_country_division = {
+				limit = { KUH_is_punisher = yes }
+				destroy_unit = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_manpower > 4999 }
+		add_manpower = -5000
+	}
+	else = { 854 = { add_manpower = -5000 } }
+}
+
+# The following effects run on the country receiving the missionaries.
+KUH_remove_influence = {
+	if = { limit = { has_idea = KUH_first_shoots } remove_ideas = KUH_first_shoots }
+	if = { limit = { has_idea = KUH_young_growth } remove_ideas = KUH_young_growth }
+	if = { limit = { has_idea = KUH_strong_bonds } remove_ideas = KUH_strong_bonds }
+}
+
+KUH_refresh_influence = {
+	if = {
+		limit = { NOT = { sacraments < 0.51 } }
+		if = {
+			limit = { NOT = { has_idea = KUH_strong_bonds } }
+			KUH_remove_influence = yes
+			add_ideas = KUH_strong_bonds
+		}
+	}
+	else_if = {
+		limit = { NOT = { sacraments < 0.21 } }
+		if = {
+			limit = { NOT = { has_idea = KUH_young_growth } }
+			KUH_remove_influence = yes
+			add_ideas = KUH_young_growth
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = KUH_first_shoots } }
+		KUH_remove_influence = yes
+		add_ideas = KUH_first_shoots
+	}
+}
+
+KUH_preaching_tick = {
+	add_popularity = { ideology = sacraments popularity = 0.003 }
+	subtract_from_variable = { KUH_sermons_left = 1 }
+}
+
