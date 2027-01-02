@@ -1,0 +1,30 @@
+on_actions = {
+	# ROOT declares. Only a direct declaration against ECD calls up the militia.
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { FROM = { tag = ECD } }
+				FROM = { ECD_muster_bandits = yes }
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = { tag = ECD }
+				ECD_release_bandits = yes
+			}
+		}
+	}
+
+	# Also covers scripted peace and delayed updates to the list of wars.
+	on_daily_ECD = {
+		effect = {
+			if = {
+				limit = { has_country_flag = ECD_militia_in_field has_war = no }
+				ECD_release_bandits = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,66 @@
+#!gfx:interface/RoH_goals.gfx
+focus_tree = {
+	id = ECD_phase_one
+	country = {
+		factor = 0
+		modifier = { add = 100 tag = ECD }
+	}
+	default = no
+	continuous_focus_position = { x = 740 y = 260 }
+
+	focus = {
+		id = ECD_bandit_krasnodar
+		icon = GFX_ECD_bandit_krasnodar
+		x = 3
+		y = 0
+		cost = 10
+		ai_will_do = { base = 10 }
+		completion_reward = {}
+	}
+
+	focus = {
+		id = ECD_future
+		icon = GFX_ECD_future
+		x = 3
+		y = 1
+		prerequisite = { focus = ECD_bandit_krasnodar }
+		cost = 10
+		ai_will_do = { base = 10 }
+		completion_reward = {}
+	}
+
+	focus = {
+		id = ECD_where_are_we_going
+		icon = GFX_ECD_where_are_we_going
+		x = 1
+		y = 2
+		prerequisite = { focus = ECD_future }
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		ai_will_do = { base = 10 }
+		completion_reward = {
+			add_ideas = ECD_search_for_order
+		}
+	}
+
+	focus = {
+		id = ECD_stand_our_ground
+		icon = GFX_ECD_stand_our_ground
+		x = 5
+		y = 2
+		prerequisite = { focus = ECD_future }
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 4 has_global_flag = kuban_crisis }
+		}
+		completion_reward = {
+			add_ideas = ECD_defend_the_land
+		}
+	}
+}

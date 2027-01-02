@@ -1,9 +1,44 @@
 ideas = {
 	country = {
 		ECD_chaos_and_awe = {
-            picture = ECD_chaos_and_awe
+			picture = ECD_chaos_and_awe
 			modifier = {
-				army_core_defence_factor = 0.4
+				production_speed_buildings_factor = -0.33
+				political_power_factor = -0.80
+				command_power_gain_mult = -0.80
+				advisor_cost_factor = 2.00
+			}
+			on_add = {
+				if = {
+					limit = { has_template = "Bandits" }
+					set_division_template_lock = { division_template = "Bandits" is_locked = yes }
+				}
+			}
+			on_remove = {
+				if = {
+					limit = { has_template = "Bandits" }
+					set_division_template_lock = { division_template = "Bandits" is_locked = no }
+				}
+			}
+		}
+
+		ECD_search_for_order = {
+			picture = ECD_search_for_order
+			cancel = { is_subject = yes }
+			modifier = {
+				sacraments_drift = 0.01
+				militarists_drift = 0.01
+				statesmen_drift = 0.01
+				bandits_drift = 0.01
+			}
+		}
+
+		ECD_defend_the_land = {
+			picture = ECD_defend_the_land
+			cancel = { is_subject = yes }
+			modifier = {
+				army_core_defence_factor = 0.50
+				army_core_attack_factor = 0.10
 			}
 		}
 	}

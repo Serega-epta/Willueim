@@ -1,0 +1,48 @@
+# Country scope: ECD. 4 light_infantry in history/units/ECD.txt.
+# create_unit supplies a full complement explicitly. Charge the reserves once.
+# Leave the template intact: 15 starting divisions and normal recruits share it.
+ECD_muster_bandits = {
+	if = {
+		limit = {
+			tag = ECD
+			is_subject = no
+			has_capitulated = no
+			has_idea = ECD_defend_the_land
+			has_template = "Bandits"
+			capital_scope = { is_controlled_by = ECD }
+		}
+		while_loop_effect = {
+			limit = {
+				has_manpower > 1999
+				has_equipment = { infantry_equipment > 199 }
+				has_equipment = { infantry_odejda > 199 }
+			}
+			add_manpower = -2000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -200 }
+			add_equipment_to_stockpile = { type = infantry_odejda amount = -200 }
+			capital_scope = {
+				create_unit = {
+					owner = ECD
+					division = "division_template = \"Bandits\" start_experience_factor = 0 start_manpower_factor = 1 start_equipment_factor = 1"
+				}
+			}
+		}
+		set_country_flag = ECD_militia_in_field
+	}
+}
+
+# Only ID 234852 is temporary. Check peace across all wars, even after puppeting.
+ECD_release_bandits = {
+	if = {
+		limit = {
+			tag = ECD
+			has_country_flag = ECD_militia_in_field
+			has_war = no
+		}
+		delete_unit = {
+			division_template = "Bandits"
+			disband = yes
+		}
+		clr_country_flag = ECD_militia_in_field
+	}
+}
