@@ -21,6 +21,27 @@ country_event = {
 	}
 }
 country_event = {
+	id = GLS_decisions.50
+	title = GLS_decisions.50.t
+	desc = GLS_decisions.50.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = GLS_decisions.50.a
+		effect_tooltip = {
+			add_equipment_to_stockpile = { type = towed_artillery_of_the_future_equipment amount = 500 producer = SOV }
+			add_equipment_to_stockpile = { type = air_defense_of_the_future_equipment amount = 250 producer = SOV }
+			add_equipment_to_stockpile = { type = MLRS_of_the_future_equipment amount = 100 producer = SOV }
+			add_equipment_to_stockpile = { type = advanced_mass_OPF_equipment amount = 150 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_equipment_4 amount = 35000 producer = SOV }
+			add_equipment_to_stockpile = { type = infantry_odejda_4 amount = 20000 producer = SOV }
+		}
+	}
+}
+
+country_event = {
 	id = GLS_phase_one.2
 	title = GLS_phase_one.2.t
 	desc = GLS_phase_one.2.d

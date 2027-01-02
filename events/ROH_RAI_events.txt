@@ -1,0 +1,91 @@
+add_namespace = rai_snowfall
+
+country_event = {
+	id = rai_snowfall.1
+	title = rai_snowfall.1.t
+	desc = rai_snowfall.1.d
+
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		country_exists = RAI
+		country_exists = AMR
+		AMR = {
+			any_owned_state = {
+				any_neighbor_state = {
+					is_owned_by = RAI
+				}
+			}
+		}
+	}
+
+	immediate = {
+		AMR = {
+			random_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = RAI
+					}
+				}
+				# 1. Передаём регион «Вечному снегопаду»
+				transfer_state_to = RAI
+				add_core_of = RAI
+				remove_core_of = AMR
+				set_demilitarized_zone = yes
+
+				# 2. Сносим все строения до нуля
+				set_building_level = { type = industrial_complex level = 0 }
+				set_building_level = { type = arms_factory level = 0 }
+				set_building_level = { type = dockyard level = 0 }
+				set_building_level = { type = infrastructure level = 0 }
+				set_building_level = { type = air_base level = 0 }
+				set_building_level = { type = anti_air_building level = 0 }
+				set_building_level = { type = radar_station level = 0 }
+				set_building_level = { type = synthetic_refinery level = 0 }
+				set_building_level = { type = fuel_silo level = 0 }
+				set_building_level = { type = nuclear_reactor level = 0 }
+				set_building_level = { type = rocket_site level = 0 }
+				set_building_level = {
+					type = bunker
+					level = 0
+					province = { all_provinces = yes }
+				}
+				set_building_level = {
+					type = coastal_bunker
+					level = 0
+					province = { all_provinces = yes }
+				}
+				set_building_level = {
+					type = naval_base
+					level = 0
+					province = { all_provinces = yes }
+				}
+			}
+		}
+
+		# 3. Запускаем следующий тик через 120 дней, если остались пограничные стейты
+		if = {
+			limit = {
+				AMR = {
+					exists = yes
+					any_owned_state = {
+						any_neighbor_state = {
+							is_owned_by = RAI
+						}
+					}
+				}
+			}
+			RAI = {
+				country_event = {
+					id = rai_snowfall.1
+					days = 120
+				}
+			}
+		}
+	}
+
+	option = {
+		name = rai_snowfall.1.a
+	}
+}
